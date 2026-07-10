@@ -77,10 +77,10 @@ export const LandingPage: React.FC = () => {
             <Link to="/schemes" className="text-xs font-semibold text-gray-600 hover:text-blue-800 transition">
               Browse Schemes
             </Link>
-            <Link to="/login" className="text-xs font-bold text-white bg-blue-800 hover:bg-blue-900 px-4 py-2 rounded-lg shadow-xs transition">
+            <Link to="/login" className="text-xs font-bold text-white bg-blue-800 hover:bg-blue-900 px-4 py-2 rounded-lg shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-300">
               Sign In to Portal
             </Link>
-            <Link to="/register" className="text-xs font-bold text-gray-700 hover:text-blue-800 bg-gray-100 px-4 py-2 rounded-lg transition hidden sm:inline-block">
+            <Link to="/register" className="text-xs font-bold text-gray-700 hover:text-blue-800 bg-gray-100 px-4 py-2 rounded-lg shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 hidden sm:inline-block">
               Register (Aadhaar KYC)
             </Link>
           </div>
@@ -90,7 +90,12 @@ export const LandingPage: React.FC = () => {
       {/* Hero Banner Area */}
       <section className="relative bg-gradient-to-r from-blue-950 via-slate-900 to-indigo-950 text-white py-16 lg:py-24 px-4 overflow-hidden">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-blue-900/40 via-transparent to-transparent"></div>
-        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10">
+        <motion.div 
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, ease: "easeOut" }}
+          className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10"
+        >
           
           <div className="lg:col-span-7 space-y-6">
             <span className="inline-flex items-center space-x-2 bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs px-3 py-1.5 rounded-full font-semibold">
@@ -121,7 +126,7 @@ export const LandingPage: React.FC = () => {
               </div>
               <button 
                 type="submit" 
-                className="bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold px-5 py-2.5 rounded-lg flex items-center justify-center space-x-2 transition shadow-lg"
+                className="bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold px-5 py-2.5 rounded-lg flex items-center justify-center space-x-2 shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300"
               >
                 <span>Search</span>
                 <ArrowRight className="w-4 h-4" />
@@ -138,36 +143,56 @@ export const LandingPage: React.FC = () => {
 
           {/* Quick Info Cards on Right side */}
           <div className="lg:col-span-5 grid grid-cols-2 gap-4">
-            <div className="bg-white/5 backdrop-blur-xs border border-white/10 p-5 rounded-2xl">
+            <motion.div 
+              whileHover={{ scale: 1.05 }}
+              transition={{ type: "spring", stiffness: 300, damping: 20 }}
+              className="bg-white/5 backdrop-blur-xs border border-white/10 p-5 rounded-2xl"
+            >
               <div className="w-10 h-10 rounded-xl bg-blue-500/10 flex items-center justify-center mb-4 text-sky-400">
                 <CheckCircle2 className="w-5 h-5" />
               </div>
               <h3 className="text-white font-bold text-sm mb-1">Direct Benefit Transfer</h3>
               <p className="text-xs text-slate-400 leading-relaxed">Direct payments to Aadhaar-seeded bank accounts bypass intermediaries.</p>
-            </div>
-            <div className="bg-white/5 backdrop-blur-xs border border-white/10 p-5 rounded-2xl">
+            </motion.div>
+            
+            <motion.div 
+              whileHover={{ scale: 1.05 }}
+              transition={{ type: "spring", stiffness: 300, damping: 20 }}
+              className="bg-white/5 backdrop-blur-xs border border-white/10 p-5 rounded-2xl"
+            >
               <div className="w-10 h-10 rounded-xl bg-[#138808]/10 flex items-center justify-center mb-4 text-emerald-400">
                 <FileText className="w-5 h-5" />
               </div>
               <h3 className="text-white font-bold text-sm mb-1">Paperless Upload</h3>
               <p className="text-xs text-slate-400 leading-relaxed">Secure document uploads with real-time tracking of approvals.</p>
-            </div>
-            <div className="bg-white/5 backdrop-blur-xs border border-white/10 p-5 rounded-2xl col-span-2">
+            </motion.div>
+            
+            <motion.div 
+              whileHover={{ scale: 1.02 }}
+              transition={{ type: "spring", stiffness: 300, damping: 20 }}
+              className="bg-white/5 backdrop-blur-xs border border-white/10 p-5 rounded-2xl col-span-2"
+            >
               <div className="flex items-center justify-between mb-2">
                 <span className="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Aadhaar Integrated</span>
                 <span className="text-[10px] text-emerald-400 font-semibold bg-emerald-500/10 px-2 py-0.5 rounded-sm">NPCI LINKED</span>
               </div>
               <h3 className="text-white font-bold text-sm mb-1.5">No Office Visits Needed</h3>
               <p className="text-xs text-slate-300 leading-relaxed">Apply, track reviews, respond to objections, and check your pending bank installments completely from home.</p>
-            </div>
+            </motion.div>
           </div>
 
-        </div>
+        </motion.div>
       </section>
 
       {/* Impact Indicators Counters Bar */}
       <section className="bg-white py-10 border-y border-gray-100 shadow-xs">
-        <div className="max-w-7xl mx-auto px-4 lg:px-8 grid grid-cols-2 lg:grid-cols-5 gap-6 text-center">
+        <motion.div 
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5, delay: 0.2 }}
+          className="max-w-7xl mx-auto px-4 lg:px-8 grid grid-cols-2 lg:grid-cols-5 gap-6 text-center"
+        >
           <div className="border-r border-gray-100 last:border-0 pr-4">
             <p className="text-2xl md:text-3xl font-extrabold text-blue-900">
               ₹{(stats.totalDisbursedAmount / 10000000).toFixed(1)} Cr+
@@ -200,7 +225,7 @@ export const LandingPage: React.FC = () => {
               <p className="text-[10px] text-gray-400 mt-1.5 leading-none">Direct transfer via bank-Aadhaar map</p>
             </div>
           </div>
-        </div>
+        </motion.div>
       </section>
 
       {/* Category Icons Selector */}
@@ -211,17 +236,23 @@ export const LandingPage: React.FC = () => {
         </div>
 
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
-          {categories.map((cat) => (
-            <button
+          {categories.map((cat, index) => (
+            <motion.button
               key={cat.id}
+              initial={{ opacity: 0, scale: 0.9 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              viewport={{ once: true }}
+              transition={{ delay: index * 0.1, duration: 0.3 }}
               onClick={() => handleCategoryClick(cat.id)}
-              className="flex flex-col items-center justify-center p-5 bg-white hover:bg-sky-50/50 border border-gray-200 hover:border-sky-300 rounded-2xl transition group text-center cursor-pointer shadow-xs"
+              className="flex flex-col items-center justify-center p-5 bg-white hover:bg-sky-50/50 border border-gray-200 hover:border-sky-300 rounded-2xl transition-all duration-300 group text-center cursor-pointer shadow-sm hover:shadow-md"
             >
               <div className="w-12 h-12 rounded-full bg-slate-50 group-hover:bg-sky-100 text-slate-600 group-hover:text-sky-800 flex items-center justify-center mb-3 transition">
                 {cat.icon}
               </div>
               <span className="text-xs font-semibold text-gray-800 group-hover:text-sky-900">{cat.label}</span>
-            </button>
+            </motion.button>
           ))}
         </div>
       </section>
@@ -244,10 +275,15 @@ export const LandingPage: React.FC = () => {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {schemes.slice(0, 3).map((scheme) => (
-              <div 
+            {schemes.slice(0, 3).map((scheme, index) => (
+              <motion.div 
                 key={scheme.id}
-                className="bg-white border border-gray-200 rounded-2xl p-6 flex flex-col justify-between hover:shadow-md transition"
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                whileHover={{ y: -5 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.4, delay: index * 0.15 }}
+                className="bg-white border border-gray-200 rounded-2xl p-6 flex flex-col justify-between shadow-sm hover:shadow-xl transition-all duration-300"
               >
                 <div>
                   <div className="flex justify-between items-start gap-4 mb-3">
@@ -274,19 +310,19 @@ export const LandingPage: React.FC = () => {
                   <div className="flex gap-2">
                     <Link 
                       to={`/schemes/${scheme.id}`} 
-                      className="flex-1 text-center text-[11px] font-semibold text-gray-700 bg-gray-100 hover:bg-gray-200 py-2 rounded-lg transition"
+                      className="flex-1 text-center text-[11px] font-semibold text-gray-700 bg-gray-100 hover:bg-gray-200 py-2 rounded-lg shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-300"
                     >
                       Read Guide
                     </Link>
                     <Link 
                       to={`/schemes/${scheme.id}/apply`} 
-                      className="flex-1 text-center text-[11px] font-bold text-white bg-blue-800 hover:bg-blue-900 py-2 rounded-lg transition"
+                      className="flex-1 text-center text-[11px] font-bold text-white bg-blue-800 hover:bg-blue-900 py-2 rounded-lg shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-300"
                     >
                       Apply Now
                     </Link>
                   </div>
                 </div>
-              </div>
+              </motion.div>
             ))}
           </div>
         </div>
@@ -302,10 +338,10 @@ export const LandingPage: React.FC = () => {
               Create an account with your basic Aadhaar details to instantly match your regional state, verified category, occupation, and family income bracket against all live subsidies. No manual paperwork required.
             </p>
             <div className="flex flex-wrap gap-3 pt-2">
-              <Link to="/register" className="bg-[#138808] hover:bg-emerald-600 text-xs font-bold text-white px-5 py-3 rounded-lg shadow-lg transition">
+              <Link to="/register" className="bg-[#138808] hover:bg-emerald-600 text-xs font-bold text-white px-5 py-3 rounded-lg shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300">
                 Register with Aadhaar KYC
               </Link>
-              <Link to="/schemes" className="border border-slate-700 hover:border-slate-500 text-xs font-semibold text-slate-300 px-5 py-3 rounded-lg transition">
+              <Link to="/schemes" className="border border-slate-700 hover:border-slate-500 hover:bg-slate-800 text-xs font-semibold text-slate-300 px-5 py-3 rounded-lg shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-300">
                 Browse Schemes
               </Link>
             </div>

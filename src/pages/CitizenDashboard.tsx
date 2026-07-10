@@ -13,6 +13,7 @@ import {
   Clock,
   ArrowUpRight
 } from 'lucide-react';
+import { motion } from 'motion/react';
 import { DashboardLayout } from '../components/DashboardLayout';
 
 export const CitizenDashboard: React.FC = () => {
@@ -58,6 +59,19 @@ export const CitizenDashboard: React.FC = () => {
     completed: 'Disbursements Completed'
   };
 
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    show: {
+      opacity: 1,
+      transition: { staggerChildren: 0.1 }
+    }
+  };
+
+  const itemVariants = {
+    hidden: { opacity: 0, y: 20 },
+    show: { opacity: 1, y: 0, transition: { type: 'spring', stiffness: 300, damping: 24 } }
+  };
+
   return (
     <DashboardLayout>
       <div className="space-y-6" id="citizen_dashboard_root">
@@ -80,8 +94,13 @@ export const CitizenDashboard: React.FC = () => {
         </div>
 
         {/* Dashboard Metrics Panel */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-          <div className="bg-white p-5 rounded-2xl border border-gray-100 flex items-center justify-between">
+        <motion.div 
+          variants={containerVariants}
+          initial="hidden"
+          animate="show"
+          className="grid grid-cols-1 md:grid-cols-3 gap-5"
+        >
+          <motion.div variants={itemVariants} className="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300 flex items-center justify-between">
             <div>
               <p className="text-[10px] text-slate-400 font-bold uppercase">Total Applied Schemes</p>
               <h3 className="text-2xl font-extrabold text-slate-900 mt-1">{totalApplied} Schemes</h3>
@@ -90,9 +109,9 @@ export const CitizenDashboard: React.FC = () => {
             <div className="w-11 h-11 bg-blue-50 text-blue-800 rounded-xl flex items-center justify-center">
               <FileText className="w-5.5 h-5.5" />
             </div>
-          </div>
+          </motion.div>
 
-          <div className="bg-white p-5 rounded-2xl border border-gray-100 flex items-center justify-between">
+          <motion.div variants={itemVariants} className="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300 flex items-center justify-between">
             <div>
               <p className="text-[10px] text-slate-400 font-bold uppercase">Awaiting Sanctions</p>
               <h3 className="text-2xl font-extrabold text-slate-900 mt-1">{pendingApps} Pending</h3>
@@ -101,9 +120,9 @@ export const CitizenDashboard: React.FC = () => {
             <div className="w-11 h-11 bg-amber-50 text-amber-800 rounded-xl flex items-center justify-center">
               <Clock className="w-5.5 h-5.5" />
             </div>
-          </div>
+          </motion.div>
 
-          <div className="bg-white p-5 rounded-2xl border border-gray-100 flex items-center justify-between">
+          <motion.div variants={itemVariants} className="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300 flex items-center justify-between">
             <div>
               <p className="text-[10px] text-slate-400 font-bold uppercase">Total DBT Funds Transferred</p>
               <h3 className="text-2xl font-extrabold text-slate-900 mt-1">₹{totalDisbursed.toLocaleString('en-IN')}</h3>
@@ -112,14 +131,14 @@ export const CitizenDashboard: React.FC = () => {
             <div className="w-11 h-11 bg-emerald-50 text-emerald-800 rounded-xl flex items-center justify-center">
               <DollarSign className="w-5.5 h-5.5" />
             </div>
-          </div>
-        </div>
+          </motion.div>
+        </motion.div>
 
         {/* Middle layout: Active Applications Tracker + Bank Status */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           
           {/* Recent application lists on left panel */}
-          <div className="lg:col-span-8 bg-white p-6 rounded-2xl border border-gray-100 space-y-5">
+          <div className="lg:col-span-8 bg-white p-6 rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition-all duration-300 space-y-5">
             <div className="flex justify-between items-center pb-3 border-b border-gray-100">
               <h2 className="text-sm font-bold text-slate-900 uppercase tracking-wide">My Registered Applications</h2>
               <Link to="/citizen/tracking" className="text-xs text-blue-800 font-bold hover:underline">View All</Link>
@@ -134,9 +153,14 @@ export const CitizenDashboard: React.FC = () => {
                 </Link>
               </div>
             ) : (
-              <div className="divide-y divide-gray-100">
+              <motion.div 
+                variants={containerVariants}
+                initial="hidden"
+                animate="show"
+                className="divide-y divide-gray-100"
+              >
                 {citizenApps.map((app) => (
-                  <div key={app.id} className="py-4 first:pt-0 last:pb-0 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                  <motion.div variants={itemVariants} key={app.id} className="py-4 first:pt-0 last:pb-0 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
                     <div className="space-y-1.5 flex-1">
                       <div className="flex items-center space-x-2">
                         <span className="text-xs font-bold text-gray-800">{app.schemeTitle}</span>
@@ -161,9 +185,9 @@ export const CitizenDashboard: React.FC = () => {
                         <ChevronRight className="w-3.5 h-3.5" />
                       </button>
                     </div>
-                  </div>
+                  </motion.div>
                 ))}
-              </div>
+              </motion.div>
             )}
           </div>
 
@@ -171,7 +195,7 @@ export const CitizenDashboard: React.FC = () => {
           <div className="lg:col-span-4 space-y-6">
             
             {/* Bank validation card */}
-            <div className="bg-white p-6 rounded-2xl border border-gray-100 space-y-4">
+            <div className="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition-all duration-300 space-y-4">
               <h3 className="text-xs font-bold text-slate-900 uppercase tracking-wide pb-1.5 border-b border-gray-100 flex items-center">
                 <Landmark className="w-4.5 h-4.5 mr-2 text-emerald-700" /> DBT Bank Map Node
               </h3>
@@ -199,7 +223,7 @@ export const CitizenDashboard: React.FC = () => {
             </div>
 
             {/* Quick Links box */}
-            <div className="bg-[#0f172a] text-white p-6 rounded-2xl space-y-3.5">
+            <div className="bg-[#0f172a] text-white p-6 rounded-2xl shadow-md hover:shadow-lg transition-all duration-300 space-y-3.5">
               <h3 className="text-xs font-bold text-slate-300 uppercase tracking-wider">Direct Actions</h3>
               <div className="grid grid-cols-1 gap-2 text-xs font-semibold">
                 <Link to="/schemes" className="w-full py-2.5 px-3 bg-white/5 border border-white/10 rounded-xl hover:bg-white/10 transition flex items-center justify-between">

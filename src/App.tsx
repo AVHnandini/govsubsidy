@@ -1,6 +1,8 @@
 import React from 'react';
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { AppProvider } from './context/AppContext';
+import { AnimatePresence } from 'motion/react';
+import { PageTransition } from './components/PageTransition';
 
 // Public Pages
 import { LandingPage } from './pages/LandingPage';
@@ -23,35 +25,45 @@ import { VerificationOfficerDashboard } from './pages/VerificationOfficerDashboa
 import { DistrictOfficerDashboard } from './pages/DistrictOfficerDashboard';
 import { AdminDashboard } from './pages/AdminDashboard';
 
+const AnimatedRoutes = () => {
+  const location = useLocation();
+
+  return (
+    <AnimatePresence mode="wait">
+      <Routes location={location} key={location.pathname}>
+        {/* Public Routes */}
+        <Route path="/" element={<PageTransition><LandingPage /></PageTransition>} />
+        <Route path="/login" element={<PageTransition><Login /></PageTransition>} />
+        <Route path="/register" element={<PageTransition><Registration /></PageTransition>} />
+        <Route path="/schemes" element={<PageTransition><SchemeListingPage /></PageTransition>} />
+        <Route path="/schemes/:id" element={<PageTransition><SchemeDetailsPage /></PageTransition>} />
+
+        {/* Citizen Routes */}
+        <Route path="/citizen/dashboard" element={<PageTransition><CitizenDashboard /></PageTransition>} />
+        <Route path="/schemes/:id/apply" element={<PageTransition><ApplicationForm /></PageTransition>} />
+        <Route path="/schemes/:id/upload" element={<PageTransition><UploadDocumentsPage /></PageTransition>} />
+        <Route path="/citizen/tracking" element={<PageTransition><ApplicationTrackingPage /></PageTransition>} />
+        <Route path="/citizen/installments" element={<PageTransition><InstallmentTrackingPage /></PageTransition>} />
+        <Route path="/profile" element={<PageTransition><ProfilePage /></PageTransition>} />
+        <Route path="/notifications" element={<PageTransition><NotificationsPage /></PageTransition>} />
+
+        {/* Officer & Staff Routes */}
+        <Route path="/verification/dashboard" element={<PageTransition><VerificationOfficerDashboard /></PageTransition>} />
+        <Route path="/district/dashboard" element={<PageTransition><DistrictOfficerDashboard /></PageTransition>} />
+        <Route path="/admin/dashboard" element={<PageTransition><AdminDashboard /></PageTransition>} />
+
+        {/* Fallback Route */}
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </AnimatePresence>
+  );
+};
+
 export default function App() {
   return (
     <AppProvider>
       <BrowserRouter>
-        <Routes>
-          {/* Public Routes */}
-          <Route path="/" element={<LandingPage />} />
-          <Route path="/login" element={<Login />} />
-          <Route path="/register" element={<Registration />} />
-          <Route path="/schemes" element={<SchemeListingPage />} />
-          <Route path="/schemes/:id" element={<SchemeDetailsPage />} />
-
-          {/* Citizen Routes */}
-          <Route path="/citizen/dashboard" element={<CitizenDashboard />} />
-          <Route path="/schemes/:id/apply" element={<ApplicationForm />} />
-          <Route path="/schemes/:id/upload" element={<UploadDocumentsPage />} />
-          <Route path="/citizen/tracking" element={<ApplicationTrackingPage />} />
-          <Route path="/citizen/installments" element={<InstallmentTrackingPage />} />
-          <Route path="/profile" element={<ProfilePage />} />
-          <Route path="/notifications" element={<NotificationsPage />} />
-
-          {/* Officer & Staff Routes */}
-          <Route path="/verification/dashboard" element={<VerificationOfficerDashboard />} />
-          <Route path="/district/dashboard" element={<DistrictOfficerDashboard />} />
-          <Route path="/admin/dashboard" element={<AdminDashboard />} />
-
-          {/* Fallback Route */}
-          <Route path="*" element={<Navigate to="/" replace />} />
-        </Routes>
+        <AnimatedRoutes />
       </BrowserRouter>
     </AppProvider>
   );

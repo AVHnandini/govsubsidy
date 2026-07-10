@@ -127,8 +127,10 @@ export const Header: React.FC<HeaderProps> = ({ onToggleSidebar, sidebarOpen }) 
         <div className="hidden lg:flex items-center bg-gray-50 border border-gray-200 rounded-lg p-1 space-x-1">
           <span className="text-xs font-bold text-gray-500 uppercase tracking-wider px-2.5">Portal Sandbox:</span>
           {(['citizen', 'verifier', 'district_officer', 'admin'] as UserRole[]).map((role) => (
-            <button
+            <motion.button
               key={role}
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
               onClick={() => handleRoleChange(role)}
               className={`text-xs px-3 py-1.5 rounded-md font-medium capitalize transition-all ${
                 currentRole === role
@@ -137,7 +139,7 @@ export const Header: React.FC<HeaderProps> = ({ onToggleSidebar, sidebarOpen }) 
               }`}
             >
               {role.replace('_', ' ')}
-            </button>
+            </motion.button>
           ))}
         </div>
 
@@ -145,7 +147,9 @@ export const Header: React.FC<HeaderProps> = ({ onToggleSidebar, sidebarOpen }) 
         <div className="flex items-center space-x-3">
           {/* Notifications Trigger */}
           <div className="relative">
-            <button 
+            <motion.button 
+              whileHover={{ scale: 1.1 }}
+              whileTap={{ scale: 0.9 }}
               onClick={() => {
                 setShowNotifications(!showNotifications);
                 setShowProfileDropdown(false);
@@ -159,7 +163,7 @@ export const Header: React.FC<HeaderProps> = ({ onToggleSidebar, sidebarOpen }) 
                   {unreadCount}
                 </span>
               )}
-            </button>
+            </motion.button>
 
             {/* Notification Dropdown Box */}
             <AnimatePresence>
@@ -215,7 +219,9 @@ export const Header: React.FC<HeaderProps> = ({ onToggleSidebar, sidebarOpen }) 
 
           {/* User Profile Info and Dropdown */}
           <div className="relative">
-            <button 
+            <motion.button 
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
               onClick={() => {
                 setShowProfileDropdown(!showProfileDropdown);
                 setShowNotifications(false);
@@ -235,7 +241,7 @@ export const Header: React.FC<HeaderProps> = ({ onToggleSidebar, sidebarOpen }) 
                 </p>
               </div>
               <ChevronDown className="w-3.5 h-3.5 text-gray-500 hidden md:block" />
-            </button>
+            </motion.button>
 
             {/* Profile Dropdown Box */}
             <AnimatePresence>
