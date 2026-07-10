@@ -76,8 +76,18 @@ export const Login: React.FC = () => {
     }
   };
 
+  const isCitizen = selectedRole === 'citizen';
+  const themeColor = isCitizen ? 'purple' : 'blue';
+  const bannerBg = isCitizen ? 'bg-indigo-950' : 'bg-slate-900';
+  const gradientColor = isCitizen ? 'from-purple-900/60' : 'from-blue-900/40';
+  const activeRing = isCitizen ? 'ring-purple-600 border-purple-600 bg-purple-50/40' : 'ring-blue-800 border-blue-800 bg-blue-50/40';
+  const activeIconBg = isCitizen ? 'bg-purple-600 text-white' : 'bg-blue-800 text-white';
+  const submitBtnBg = isCitizen ? 'bg-purple-600 hover:bg-purple-700' : 'bg-blue-800 hover:bg-blue-900';
+  const focusRing = isCitizen ? 'focus:ring-purple-600' : 'focus:ring-blue-800';
+  const linkText = isCitizen ? 'text-purple-700 hover:text-purple-900' : 'text-blue-800 hover:text-blue-900';
+
   return (
-    <div className="min-h-screen bg-slate-100 flex flex-col justify-center items-center px-4 py-12" id="login_page_root">
+    <div className="min-h-screen bg-slate-100 flex flex-col justify-center items-center px-4 py-12 transition-colors duration-500" id="login_page_root">
       {/* Tricolor line top */}
       <div className="absolute top-0 inset-x-0 h-1.5 flex">
         <div className="w-1/3 bg-[#FF9933]"></div>
@@ -88,8 +98,8 @@ export const Login: React.FC = () => {
       <div className="w-full max-w-4xl grid grid-cols-1 md:grid-cols-12 bg-white rounded-3xl shadow-lg border border-gray-100 overflow-hidden">
         
         {/* Left Side Logo Banner */}
-        <div className="md:col-span-5 bg-slate-900 p-8 lg:p-12 text-white flex flex-col justify-between relative overflow-hidden">
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))] from-blue-900/40 via-transparent to-transparent"></div>
+        <div className={`md:col-span-5 ${bannerBg} p-8 lg:p-12 text-white flex flex-col justify-between relative overflow-hidden transition-colors duration-500`}>
+          <div className={`absolute inset-0 bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))] ${gradientColor} via-transparent to-transparent transition-colors duration-500`}></div>
           
           <div className="relative z-10">
             <Link to="/" className="flex items-center space-x-2 text-white mb-8">
@@ -136,13 +146,13 @@ export const Login: React.FC = () => {
                       key={role}
                       type="button"
                       onClick={() => handleRoleSelect(role)}
-                      className={`text-left p-3 border-2 rounded-xl transition cursor-pointer flex flex-col justify-between h-[85px] ${
+                      className={`text-left p-3 border-2 rounded-xl transition-all duration-300 cursor-pointer flex flex-col justify-between h-[85px] ${
                         active 
-                          ? 'border-blue-800 bg-blue-50/40 ring-1 ring-blue-800' 
-                          : 'border-gray-200 bg-white hover:bg-gray-50'
+                          ? activeRing 
+                          : 'border-gray-200 bg-white hover:bg-gray-50 hover:border-gray-300 hover:shadow-sm'
                       }`}
                     >
-                      <div className={`p-1.5 rounded-lg w-fit ${active ? 'bg-blue-800 text-white' : 'bg-gray-100 text-gray-500'}`}>
+                      <div className={`p-1.5 rounded-lg w-fit transition-colors duration-300 ${active ? activeIconBg : 'bg-gray-100 text-gray-500'}`}>
                         {rolesConfig[role].icon}
                       </div>
                       <span className="text-xs font-bold text-gray-800 mt-1.5 capitalize">{rolesConfig[role].title.replace('_', ' ')}</span>
@@ -168,7 +178,7 @@ export const Login: React.FC = () => {
                   type="text" 
                   value={userId}
                   onChange={(e) => setUserId(e.target.value)}
-                  className="w-full pl-10 pr-4 py-2.5 bg-gray-50 border border-gray-200 focus:bg-white rounded-xl text-xs font-medium focus:outline-hidden focus:ring-2 focus:ring-blue-800"
+                  className={`w-full pl-10 pr-4 py-2.5 bg-gray-50 border border-gray-200 focus:bg-white rounded-xl text-xs font-medium focus:outline-hidden focus:ring-2 ${focusRing} transition-all duration-300 shadow-sm`}
                   placeholder="Enter credential username..."
                 />
               </div>
@@ -184,7 +194,7 @@ export const Login: React.FC = () => {
             <div className="space-y-1.5">
               <div className="flex justify-between items-center">
                 <label className="text-xs font-semibold text-gray-700">Access Password</label>
-                <a href="#" className="text-[11px] text-blue-800 hover:underline">Forgot password?</a>
+                <a href="#" className={`text-[11px] ${linkText} font-medium`}>Forgot password?</a>
               </div>
               <div className="relative">
                 <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 w-4 h-4" />
@@ -192,14 +202,14 @@ export const Login: React.FC = () => {
                   type="password" 
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="w-full pl-10 pr-4 py-2.5 bg-gray-50 border border-gray-200 focus:bg-white rounded-xl text-xs font-medium focus:outline-hidden focus:ring-2 focus:ring-blue-800"
+                  className={`w-full pl-10 pr-4 py-2.5 bg-gray-50 border border-gray-200 focus:bg-white rounded-xl text-xs font-medium focus:outline-hidden focus:ring-2 ${focusRing} transition-all duration-300 shadow-sm`}
                 />
               </div>
             </div>
 
             {/* Sandbox login helper info */}
-            <div className="p-3 bg-blue-50 border border-blue-100 rounded-xl text-[11px] text-blue-800 flex items-start space-x-2 leading-relaxed">
-              <Key className="w-4 h-4 text-blue-600 flex-shrink-0 mt-0.5" />
+            <div className={`p-3 border rounded-xl text-[11px] flex items-start space-x-2 leading-relaxed transition-colors duration-500 ${isCitizen ? 'bg-purple-50 border-purple-100 text-purple-800' : 'bg-blue-50 border-blue-100 text-blue-800'}`}>
+              <Key className={`w-4 h-4 flex-shrink-0 mt-0.5 ${isCitizen ? 'text-purple-600' : 'text-blue-600'}`} />
               <div>
                 <span className="font-bold">Evaluator Assist:</span> Switch roles above and click login. We pre-populate verified database accounts so you can inspect workflows without registration delays.
               </div>
@@ -207,7 +217,7 @@ export const Login: React.FC = () => {
 
             <button 
               type="submit"
-              className="w-full py-3 bg-blue-800 hover:bg-blue-900 text-white text-xs font-bold rounded-xl transition flex items-center justify-center space-x-2 shadow-xs cursor-pointer"
+              className={`w-full py-3 ${submitBtnBg} text-white text-xs font-bold rounded-xl transition-all duration-300 flex items-center justify-center space-x-2 shadow-sm hover:shadow-md cursor-pointer hover:-translate-y-0.5`}
             >
               <span>Authenticate Session</span>
               <ArrowRight className="w-4 h-4" />
@@ -215,7 +225,7 @@ export const Login: React.FC = () => {
 
             {selectedRole === 'citizen' && (
               <p className="text-center text-xs text-gray-500 pt-2">
-                New beneficiary? <Link to="/register" className="text-blue-800 font-bold hover:underline">Register via Aadhaar KYC</Link>
+                New beneficiary? <Link to="/register" className={`font-bold hover:underline ${linkText}`}>Register via Aadhaar KYC</Link>
               </p>
             )}
           </form>

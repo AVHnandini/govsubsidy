@@ -64,7 +64,7 @@ export const VerificationOfficerDashboard: React.FC = () => {
       <div className="space-y-6" id="verifier_dashboard_root">
         
         {/* Header */}
-        <div className="bg-white p-6 rounded-2xl border border-gray-100 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+        <div className="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition-all duration-300 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
           <div>
             <h1 className="text-xl font-extrabold text-slate-900">Document Verification Queue</h1>
             <p className="text-xs text-gray-500 mt-1">Review applicant demographics, audit uploaded PDF certificates, and verify compliance criteria.</p>
@@ -92,7 +92,7 @@ export const VerificationOfficerDashboard: React.FC = () => {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
             
             {/* Left Column: Applications Queue Picker */}
-            <div className="lg:col-span-4 bg-white p-5 rounded-2xl border border-gray-100 space-y-4 h-fit">
+            <div className="lg:col-span-4 bg-white p-5 rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition-all duration-300 space-y-4 h-fit">
               <h3 className="text-xs font-bold text-gray-400 uppercase tracking-wide border-b border-gray-100 pb-2">
                 Pending Applications Queue ({queue.length})
               </h3>
@@ -132,7 +132,7 @@ export const VerificationOfficerDashboard: React.FC = () => {
             <div className="lg:col-span-8 space-y-6">
               
               {/* Applicant Demographic Specs */}
-              <div className="bg-white p-6 rounded-2xl border border-gray-100 space-y-4">
+              <div className="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition-all duration-300 space-y-4">
                 <h3 className="text-xs font-bold text-gray-400 uppercase tracking-wide border-b border-gray-100 pb-2 flex items-center">
                   <FileText className="w-4.5 h-4.5 mr-2 text-blue-800" />
                   Applicant Demographic Dossier

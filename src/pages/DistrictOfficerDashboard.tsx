@@ -68,7 +68,7 @@ export const DistrictOfficerDashboard: React.FC = () => {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
             
             {/* Left Queue Panel */}
-            <div className="lg:col-span-4 bg-white p-5 rounded-2xl border border-gray-100 space-y-4 h-fit">
+            <div className="lg:col-span-4 bg-white p-5 rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition-all duration-300 space-y-4 h-fit">
               <h3 className="text-xs font-bold text-gray-400 uppercase tracking-wide border-b border-gray-100 pb-2">
                 Sanctioning List ({queue.length})
               </h3>
@@ -107,7 +107,7 @@ export const DistrictOfficerDashboard: React.FC = () => {
             <div className="lg:col-span-8 space-y-6">
               
               {/* Demographics Summary */}
-              <div className="bg-white p-6 rounded-2xl border border-gray-100 space-y-4">
+              <div className="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition-all duration-300 space-y-4">
                 <h3 className="text-xs font-bold text-gray-400 uppercase tracking-wide border-b border-gray-100 pb-2 flex items-center">
                   <Bookmark className="w-4.5 h-4.5 mr-2 text-indigo-800" /> Demographic & Bank Specs
                 </h3>
@@ -133,7 +133,7 @@ export const DistrictOfficerDashboard: React.FC = () => {
               </div>
 
               {/* Verifier Officer Remarks */}
-              <div className="bg-white p-6 rounded-2xl border border-gray-100 space-y-3 bg-indigo-50/5 border-indigo-100">
+              <div className="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition-all duration-300 space-y-3 bg-indigo-50/5 border-indigo-100">
                 <p className="text-[10px] text-slate-400 font-bold uppercase tracking-wider">Verification Officer Remarks Audit Log</p>
                 <p className="text-xs text-slate-700 leading-relaxed font-semibold italic">
                   "{activeApp.verifierComment || 'No verifier comment logged.'}"
@@ -141,7 +141,7 @@ export const DistrictOfficerDashboard: React.FC = () => {
               </div>
 
               {/* District Approval Inputs Form */}
-              <div className="bg-white p-6 rounded-2xl border border-gray-100 space-y-4">
+              <div className="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition-all duration-300 space-y-4">
                 <h3 className="text-xs font-bold text-gray-400 uppercase tracking-wide border-b border-gray-100 pb-2">
                   Sanction Remarks Log & Signoff
                 </h3>

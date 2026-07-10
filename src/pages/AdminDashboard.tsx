@@ -98,7 +98,7 @@ export const AdminDashboard: React.FC = () => {
       <div className="space-y-6" id="admin_dashboard_root">
         
         {/* Header */}
-        <div className="bg-white p-6 rounded-2xl border border-gray-100 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+        <div className="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition-all duration-300 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
           <div>
             <h1 className="text-xl font-extrabold text-slate-900">System Administrator Panel</h1>
             <p className="text-xs text-gray-500 mt-1">Configure welfare schemes, review general ledger stats, and authorize treasury direct transfer releases.</p>
@@ -137,22 +137,22 @@ export const AdminDashboard: React.FC = () => {
           <div className="space-y-6">
             {/* Stats Metrics Grid */}
             <div className="grid grid-cols-1 md:grid-cols-4 gap-5">
-              <div className="bg-white p-5 rounded-2xl border border-gray-100">
+              <div className="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition-all duration-300">
                 <p className="text-[10px] text-slate-400 font-bold uppercase">Consolidated Disbursed</p>
                 <h3 className="text-lg md:text-xl font-extrabold text-slate-900 mt-1">₹{(stats.totalDisbursedAmount / 10000000).toFixed(2)} Cr</h3>
                 <p className="text-[10px] text-emerald-600 font-semibold mt-1">Cleared RBI-DBT transfers</p>
               </div>
-              <div className="bg-white p-5 rounded-2xl border border-gray-100">
+              <div className="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition-all duration-300">
                 <p className="text-[10px] text-slate-400 font-bold uppercase">Total Budget Sanctions</p>
                 <h3 className="text-lg md:text-xl font-extrabold text-slate-900 mt-1">₹{(stats.totalSanctionedAmount / 10000000).toFixed(2)} Cr</h3>
                 <p className="text-[10px] text-gray-400 mt-1">Sanctioned district budgets</p>
               </div>
-              <div className="bg-white p-5 rounded-2xl border border-gray-100">
+              <div className="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition-all duration-300">
                 <p className="text-[10px] text-slate-400 font-bold uppercase">Active Subsidies Catalog</p>
                 <h3 className="text-lg md:text-xl font-extrabold text-slate-900 mt-1">{stats.totalSchemesActive} Live</h3>
                 <p className="text-[10px] text-gray-400 mt-1">Accepting online uploads</p>
               </div>
-              <div className="bg-white p-5 rounded-2xl border border-gray-100">
+              <div className="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition-all duration-300">
                 <p className="text-[10px] text-slate-400 font-bold uppercase">Processed Applications</p>
                 <h3 className="text-lg md:text-xl font-extrabold text-slate-900 mt-1">{stats.totalApplicationsReceived} Files</h3>
                 <p className="text-[10px] text-indigo-600 font-semibold mt-1">Directly audited by verifiers</p>

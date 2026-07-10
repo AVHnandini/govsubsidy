@@ -126,21 +126,25 @@ export const Header: React.FC<HeaderProps> = ({ onToggleSidebar, sidebarOpen }) 
         {/* Dynamic Sandbox Role Quick-Switcher in Header */}
         <div className="hidden lg:flex items-center bg-gray-50 border border-gray-200 rounded-lg p-1 space-x-1">
           <span className="text-xs font-bold text-gray-500 uppercase tracking-wider px-2.5">Portal Sandbox:</span>
-          {(['citizen', 'verifier', 'district_officer', 'admin'] as UserRole[]).map((role) => (
-            <motion.button
-              key={role}
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              onClick={() => handleRoleChange(role)}
-              className={`text-xs px-3 py-1.5 rounded-md font-medium capitalize transition-all ${
-                currentRole === role
-                  ? 'bg-blue-800 text-white shadow-xs'
-                  : 'text-gray-600 hover:text-slate-900 hover:bg-gray-100'
-              }`}
-            >
-              {role.replace('_', ' ')}
-            </motion.button>
-          ))}
+          {(['citizen', 'verifier', 'district_officer', 'admin'] as UserRole[]).map((role) => {
+            const isActive = currentRole === role;
+            const activeBg = role === 'citizen' ? 'bg-purple-600 text-white shadow-md' : 'bg-blue-600 text-white shadow-md';
+            return (
+              <motion.button
+                key={role}
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                onClick={() => handleRoleChange(role)}
+                className={`text-xs px-3 py-1.5 rounded-md font-medium capitalize transition-all ${
+                  isActive
+                    ? activeBg
+                    : 'text-gray-600 hover:text-slate-900 hover:bg-gray-100'
+                }`}
+              >
+                {role.replace('_', ' ')}
+              </motion.button>
+            );
+          })}
         </div>
 
         {/* Action icons */}
@@ -266,18 +270,22 @@ export const Header: React.FC<HeaderProps> = ({ onToggleSidebar, sidebarOpen }) 
                     <div className="p-2 lg:hidden">
                       <p className="text-[10px] font-bold text-gray-400 uppercase mb-1.5 px-2">Switch Sandbox Role</p>
                       <div className="grid grid-cols-1 gap-1">
-                        {(['citizen', 'verifier', 'district_officer', 'admin'] as UserRole[]).map((role) => (
-                          <button
-                            key={role}
-                            onClick={() => handleRoleChange(role)}
-                            className={`text-xs text-left px-2 py-1.5 rounded-md font-medium capitalize flex items-center ${
-                              currentRole === role ? 'bg-blue-800 text-white' : 'hover:bg-gray-50 text-gray-600'
-                            }`}
-                          >
-                            <span className="w-1.5 h-1.5 rounded-full bg-current mr-2"></span>
-                            {role.replace('_', ' ')}
-                          </button>
-                        ))}
+                        {(['citizen', 'verifier', 'district_officer', 'admin'] as UserRole[]).map((role) => {
+                          const isActive = currentRole === role;
+                          const activeBg = role === 'citizen' ? 'bg-purple-600 text-white shadow-sm' : 'bg-blue-600 text-white shadow-sm';
+                          return (
+                            <button
+                              key={role}
+                              onClick={() => handleRoleChange(role)}
+                              className={`text-xs text-left px-2 py-1.5 rounded-md font-medium capitalize flex items-center transition-all ${
+                                isActive ? activeBg : 'hover:bg-gray-50 text-gray-600'
+                              }`}
+                            >
+                              <span className="w-1.5 h-1.5 rounded-full bg-current mr-2"></span>
+                              {role.replace('_', ' ')}
+                            </button>
+                          );
+                        })}
                       </div>
                     </div>
 

@@ -106,7 +106,7 @@ export const CitizenDashboard: React.FC = () => {
               <h3 className="text-2xl font-extrabold text-slate-900 mt-1">{totalApplied} Schemes</h3>
               <p className="text-[10px] text-gray-400 mt-1">Successfully registered submissions</p>
             </div>
-            <div className="w-11 h-11 bg-blue-50 text-blue-800 rounded-xl flex items-center justify-center">
+            <div className="w-11 h-11 bg-purple-50 text-purple-700 rounded-xl flex items-center justify-center">
               <FileText className="w-5.5 h-5.5" />
             </div>
           </motion.div>
@@ -141,14 +141,14 @@ export const CitizenDashboard: React.FC = () => {
           <div className="lg:col-span-8 bg-white p-6 rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition-all duration-300 space-y-5">
             <div className="flex justify-between items-center pb-3 border-b border-gray-100">
               <h2 className="text-sm font-bold text-slate-900 uppercase tracking-wide">My Registered Applications</h2>
-              <Link to="/citizen/tracking" className="text-xs text-blue-800 font-bold hover:underline">View All</Link>
+              <Link to="/citizen/tracking" className="text-xs text-purple-700 font-bold hover:underline">View All</Link>
             </div>
 
             {citizenApps.length === 0 ? (
               <div className="text-center py-12">
                 <Compass className="w-10 h-10 text-gray-300 mx-auto mb-2" />
                 <p className="text-gray-500 text-xs">You have not submitted any scheme applications yet.</p>
-                <Link to="/schemes" className="inline-block mt-3 bg-blue-50 text-blue-800 px-4 py-2 rounded-lg text-xs font-bold hover:bg-blue-100 transition">
+                <Link to="/schemes" className="inline-block mt-3 bg-purple-50 text-purple-700 px-4 py-2 rounded-lg text-xs font-bold hover:bg-purple-100 transition">
                   Browse Schemes Catalogue
                 </Link>
               </div>

@@ -79,16 +79,19 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
   const getRoleBadge = () => {
     switch (currentRole) {
       case 'verifier': return { label: 'Verifier Mode', color: 'bg-blue-800 text-blue-100' };
-      case 'district_officer': return { label: 'Sanction Officer', color: 'bg-indigo-800 text-indigo-100' };
-      case 'admin': return { label: 'Admin Root', color: 'bg-amber-800 text-amber-100' };
+      case 'district_officer': return { label: 'Sanction Officer', color: 'bg-blue-800 text-blue-100' };
+      case 'admin': return { label: 'Admin Root', color: 'bg-blue-800 text-blue-100' };
       case 'citizen':
       default:
-        return { label: 'Citizen Account', color: 'bg-emerald-800 text-emerald-100' };
+        return { label: 'Citizen Account', color: 'bg-purple-800 text-purple-100' };
     }
   };
 
   const links = getLinks();
   const badge = getRoleBadge();
+  const isCitizen = currentRole === 'citizen';
+  const sidebarBg = isCitizen ? 'bg-indigo-950' : 'bg-slate-900';
+  const activeBg = isCitizen ? 'bg-purple-600' : 'bg-blue-600';
 
   return (
     <>
@@ -101,15 +104,15 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
       )}
 
       <aside className={`
-        fixed top-[108px] bottom-0 left-0 z-35 w-64 bg-[#0f172a] text-slate-300 border-r border-slate-800 flex flex-col justify-between transition-transform duration-300 ease-in-out md:sticky md:top-[108px] md:translate-x-0
+        fixed top-[108px] bottom-0 left-0 z-35 w-64 ${sidebarBg} text-slate-300 border-r border-slate-800/50 flex flex-col justify-between transition-all duration-300 ease-in-out md:sticky md:top-[108px] md:translate-x-0
         ${isOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0'}
       `}>
         <div className="py-6 px-4 flex-1 overflow-y-auto">
           {/* User role visualization inside sidebar */}
-          <div className="mb-6 bg-slate-950 p-4 rounded-xl border border-slate-800">
-            <p className="text-[10px] text-slate-500 font-bold uppercase tracking-wider mb-1">Active View Profile</p>
+          <div className="mb-6 bg-black/20 p-4 rounded-xl border border-white/5">
+            <p className="text-[10px] text-slate-400 font-bold uppercase tracking-wider mb-1">Active View Profile</p>
             <p className="font-semibold text-slate-200 text-xs truncate">
-              {currentRole === 'citizen' ? 'Rajesh Kumar Sharma' : 'Govt Operations'}
+              {isCitizen ? 'Rajesh Kumar Sharma' : 'Govt Operations'}
             </p>
             <span className={`inline-block mt-2 text-[10px] px-2 py-0.5 rounded font-bold uppercase ${badge.color}`}>
               {badge.label}
@@ -124,10 +127,10 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
                 to={link.to}
                 onClick={onClose}
                 className={({ isActive }) => `
-                  flex items-center space-x-3 px-3.5 py-2.5 rounded-lg text-xs font-medium transition duration-150
+                  flex items-center space-x-3 px-3.5 py-2.5 rounded-lg text-xs font-medium transition-all duration-300
                   ${isActive 
-                    ? 'bg-blue-800 text-white shadow-xs font-semibold' 
-                    : 'text-slate-400 hover:text-white hover:bg-slate-800/60'}
+                    ? `${activeBg} text-white shadow-md font-semibold` 
+                    : 'text-slate-400 hover:text-white hover:bg-white/10'}
                 `}
               >
                 {link.icon}
@@ -138,7 +141,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
         </div>
 
         {/* Footer Area with security tags */}
-        <div className="p-4 border-t border-slate-800/80 bg-slate-950/40 text-[10px] text-slate-500">
+        <div className="p-4 border-t border-white/5 bg-black/10 text-[10px] text-slate-400">
           <div className="flex items-center justify-between mb-2">
             <span>Security Status</span>
             <span className="flex items-center text-emerald-400 font-semibold">
@@ -146,7 +149,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
               SECURE
             </span>
           </div>
-          <div className="p-2 bg-slate-950 border border-slate-900 rounded-md">
+          <div className="p-2 bg-black/20 border border-white/5 rounded-md text-slate-400">
             All database operations are sandbox mocked inside local state storage.
           </div>
         </div>
