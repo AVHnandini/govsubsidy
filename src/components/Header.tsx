@@ -22,27 +22,27 @@ export const Header: React.FC<HeaderProps> = ({ onToggleSidebar, sidebarOpen }) 
   const roleLabels: Record<UserRole, { label: string; bg: string; text: string; icon: React.ReactNode }> = {
     citizen: { 
       label: 'Citizen Mode', 
-      bg: 'bg-emerald-50 border-emerald-200 text-emerald-800', 
-      text: 'text-emerald-700',
-      icon: <User className="w-4 h-4 mr-1 text-emerald-600" /> 
+      bg: 'bg-purple-50 border-purple-200 text-purple-800', 
+      text: 'text-purple-700',
+      icon: <User className="w-4 h-4 mr-1 text-purple-600" /> 
     },
     verifier: { 
       label: 'Verification Officer', 
-      bg: 'bg-blue-50 border-blue-200 text-blue-800', 
-      text: 'text-blue-700',
-      icon: <ShieldCheck className="w-4 h-4 mr-1 text-blue-600" /> 
+      bg: 'bg-purple-100 border-purple-300 text-purple-800', 
+      text: 'text-purple-700',
+      icon: <ShieldCheck className="w-4 h-4 mr-1 text-purple-600" /> 
     },
     district_officer: { 
       label: 'District Officer', 
-      bg: 'bg-indigo-50 border-indigo-200 text-indigo-800', 
-      text: 'text-indigo-700',
-      icon: <Landmark className="w-4 h-4 mr-1 text-indigo-600" /> 
+      bg: 'bg-purple-200 border-purple-400 text-purple-900', 
+      text: 'text-purple-800',
+      icon: <Landmark className="w-4 h-4 mr-1 text-purple-700" /> 
     },
     admin: { 
       label: 'Administrator', 
-      bg: 'bg-amber-50 border-amber-200 text-amber-800', 
-      text: 'text-amber-700',
-      icon: <Settings className="w-4 h-4 mr-1 text-amber-600" /> 
+      bg: 'bg-purple-300 border-purple-500 text-purple-900', 
+      text: 'text-purple-800',
+      icon: <Settings className="w-4 h-4 mr-1 text-purple-700" /> 
     }
   };
 
@@ -70,20 +70,20 @@ export const Header: React.FC<HeaderProps> = ({ onToggleSidebar, sidebarOpen }) 
       <div className="bg-[#0f172a] text-gray-300 text-xs py-1.5 px-4 hidden md:flex justify-between items-center border-b border-slate-800">
         <div className="flex items-center space-x-4">
           <span className="flex items-center space-x-1">
-            <span className="inline-block w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span className="inline-block w-2 h-2 rounded-full bg-gradient-to-r from-purple-500 to-pink-500 animate-pulse shadow-[0_0_8px_rgba(168,85,247,0.8)]"></span>
             <span>National Single Window Portal</span>
           </span>
           <span className="text-slate-400">|</span>
           <span>Government of India</span>
         </div>
-        <div className="flex items-center space-x-4">
-          <button className="hover:text-white transition flex items-center space-x-1">
+        <div className="flex items-center space-x-4 text-white">
+          <button className="hover:text-gray-200 transition flex items-center space-x-1">
             <Globe className="w-3.5 h-3.5" />
             <span>English</span>
             <ChevronDown className="w-3 h-3" />
           </button>
-          <span>|</span>
-          <span className="font-mono text-[10px] text-slate-400">UTC Time: 2026-07-05 22:20</span>
+          <span className="text-gray-500 opacity-50">|</span>
+          <span className="font-mono text-[11px] text-white font-extrabold tracking-widest drop-shadow-sm">UTC Time: 2026-07-05 22:20</span>
         </div>
       </div>
 
@@ -116,7 +116,7 @@ export const Header: React.FC<HeaderProps> = ({ onToggleSidebar, sidebarOpen }) 
             <div>
               <div className="flex items-baseline space-x-1">
                 <span className="text-lg font-bold text-slate-900 tracking-tight">GovGrant</span>
-                <span className="text-xs font-semibold text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded-sm">DBT Portal</span>
+                <span className="text-xs font-semibold text-purple-700 bg-purple-50 px-1.5 py-0.5 rounded-sm">DBT Portal</span>
               </div>
               <p className="text-[10px] text-gray-500 font-medium uppercase tracking-wider leading-none">Government Scheme Disbursement Portal</p>
             </div>
@@ -128,7 +128,7 @@ export const Header: React.FC<HeaderProps> = ({ onToggleSidebar, sidebarOpen }) 
           <span className="text-xs font-bold text-gray-500 uppercase tracking-wider px-2.5">Portal Sandbox:</span>
           {(['citizen', 'verifier', 'district_officer', 'admin'] as UserRole[]).map((role) => {
             const isActive = currentRole === role;
-            const activeBg = role === 'citizen' ? 'bg-purple-600 text-white shadow-md' : 'bg-blue-600 text-white shadow-md';
+            const activeBg = 'bg-purple-600 text-white shadow-md';
             return (
               <motion.button
                 key={role}
@@ -158,7 +158,7 @@ export const Header: React.FC<HeaderProps> = ({ onToggleSidebar, sidebarOpen }) 
                 setShowNotifications(!showNotifications);
                 setShowProfileDropdown(false);
               }}
-              className="p-2 text-gray-600 hover:text-blue-800 hover:bg-slate-50 rounded-full transition relative focus:outline-hidden"
+              className="p-2 text-gray-600 hover:text-purple-800 hover:bg-purple-50 rounded-full transition relative focus:outline-hidden"
               id="header_notification_btn"
             >
               <Bell className="w-5 h-5" />
@@ -182,7 +182,7 @@ export const Header: React.FC<HeaderProps> = ({ onToggleSidebar, sidebarOpen }) 
                     <span className="font-semibold text-sm">Notifications ({unreadCount} new)</span>
                     <button 
                       onClick={() => navigate('/notifications')} 
-                      className="text-xs text-blue-400 hover:text-blue-300 transition underline"
+                      className="text-xs text-purple-400 hover:text-purple-300 transition underline"
                     >
                       View All
                     </button>
@@ -194,7 +194,7 @@ export const Header: React.FC<HeaderProps> = ({ onToggleSidebar, sidebarOpen }) 
                       notifications.slice(0, 4).map((not) => (
                         <div 
                           key={not.id} 
-                          className={`p-3.5 text-xs transition hover:bg-slate-50 ${!not.isRead ? 'bg-blue-50/50' : ''}`}
+                          className={`p-3.5 text-xs transition hover:bg-slate-50 ${!not.isRead ? 'bg-purple-50/50' : ''}`}
                         >
                           <div className="flex justify-between items-start mb-1">
                             <span className="font-semibold text-gray-900">{not.title}</span>
@@ -211,7 +211,7 @@ export const Header: React.FC<HeaderProps> = ({ onToggleSidebar, sidebarOpen }) 
                         setShowNotifications(false);
                         navigate('/notifications');
                       }}
-                      className="text-xs font-semibold text-blue-800 hover:text-blue-900"
+                      className="text-xs font-semibold text-purple-800 hover:text-purple-900"
                     >
                       Manage Notifications
                     </button>
@@ -233,7 +233,7 @@ export const Header: React.FC<HeaderProps> = ({ onToggleSidebar, sidebarOpen }) 
               className="flex items-center space-x-2 p-1.5 hover:bg-slate-50 border border-gray-100 rounded-lg transition text-left focus:outline-hidden"
               id="header_profile_btn"
             >
-              <div className="w-8 h-8 rounded-md bg-sky-800 text-white flex items-center justify-center font-bold text-sm">
+              <div className="w-8 h-8 rounded-md bg-purple-800 text-white flex items-center justify-center font-bold text-sm">
                 {currentRole === 'citizen' ? citizenProfile.name.split(' ')[0][0] : 'O'}
               </div>
               <div className="hidden md:block leading-none">
@@ -272,7 +272,7 @@ export const Header: React.FC<HeaderProps> = ({ onToggleSidebar, sidebarOpen }) 
                       <div className="grid grid-cols-1 gap-1">
                         {(['citizen', 'verifier', 'district_officer', 'admin'] as UserRole[]).map((role) => {
                           const isActive = currentRole === role;
-                          const activeBg = role === 'citizen' ? 'bg-purple-600 text-white shadow-sm' : 'bg-blue-600 text-white shadow-sm';
+                          const activeBg = 'bg-purple-600 text-white shadow-sm';
                           return (
                             <button
                               key={role}

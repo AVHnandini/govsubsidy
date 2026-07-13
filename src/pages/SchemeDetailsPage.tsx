@@ -31,7 +31,7 @@ export const SchemeDetailsPage: React.FC = () => {
       <DashboardLayout>
         <div className="text-center py-16 bg-white border border-gray-200 rounded-2xl">
           <p className="text-gray-400 font-bold mb-2">Scheme Not Found</p>
-          <button onClick={() => navigate('/schemes')} className="text-blue-800 underline font-bold text-xs">
+          <button onClick={() => navigate('/schemes')} className="text-purple-800 underline font-bold text-xs">
             Return to Catalogue
           </button>
         </div>
@@ -59,7 +59,7 @@ export const SchemeDetailsPage: React.FC = () => {
         
         {/* Back Link & Title Header */}
         <div className="space-y-3">
-          <Link to="/schemes" className="inline-flex items-center text-xs font-bold text-blue-800 hover:text-blue-900 transition">
+          <Link to="/schemes" className="inline-flex items-center text-xs font-bold text-purple-800 hover:text-purple-900 transition">
             <ArrowLeft className="w-4 h-4 mr-1.5" />
             <span>Return to Scheme Catalogue</span>
           </Link>
@@ -85,7 +85,7 @@ export const SchemeDetailsPage: React.FC = () => {
             <div className="bg-slate-50 border border-gray-100 p-4 rounded-2xl min-w-xs space-y-3.5">
               <div className="flex justify-between items-baseline">
                 <span className="text-[10px] text-slate-400 font-bold uppercase">Financial Aid</span>
-                <span className="text-lg font-extrabold text-blue-900">₹{scheme.subsidyAmount.toLocaleString('en-IN')}</span>
+                <span className="text-lg font-extrabold text-purple-900">₹{scheme.subsidyAmount.toLocaleString('en-IN')}</span>
               </div>
               <div className="flex justify-between text-xs border-t border-gray-200/80 pt-2.5">
                 <span className="text-slate-500 font-semibold">Disbursed installments:</span>
@@ -93,7 +93,7 @@ export const SchemeDetailsPage: React.FC = () => {
               </div>
               <Link 
                 to={`/schemes/${scheme.id}/apply`}
-                className="w-full py-2.5 bg-blue-800 hover:bg-blue-900 text-white text-xs font-bold rounded-xl transition flex items-center justify-center space-x-1 shadow-sm"
+                className="w-full py-2.5 bg-purple-800 hover:bg-purple-900 text-white text-xs font-bold rounded-xl transition flex items-center justify-center space-x-1 shadow-sm"
               >
                 <span>Apply for this Scheme</span>
                 <ChevronRight className="w-4 h-4" />
@@ -119,7 +119,7 @@ export const SchemeDetailsPage: React.FC = () => {
             {/* Benefit Breakdown */}
             <div className="bg-white p-6 rounded-2xl border border-gray-100 space-y-3.5">
               <h2 className="text-sm font-bold text-slate-900 uppercase tracking-wide border-b border-gray-100 pb-2 flex items-center">
-                <BadgeDollarSign className="w-4.5 h-4.5 mr-2 text-blue-800" /> Benefit details & distribution pattern
+                <BadgeDollarSign className="w-4.5 h-4.5 mr-2 text-purple-800" /> Benefit details & distribution pattern
               </h2>
               <p className="text-xs text-gray-600 leading-relaxed font-medium">
                 {scheme.benefits}
@@ -167,12 +167,12 @@ export const SchemeDetailsPage: React.FC = () => {
             {/* Required Documents Checklist */}
             <div className="bg-white p-6 rounded-2xl border border-gray-100 space-y-4">
               <h2 className="text-sm font-bold text-slate-900 uppercase tracking-wide border-b border-gray-100 pb-2 flex items-center">
-                <FileText className="w-4.5 h-4.5 mr-2 text-blue-800" /> Required Documents Checklist
+                <FileText className="w-4.5 h-4.5 mr-2 text-purple-800" /> Required Documents Checklist
               </h2>
               <ul className="space-y-3">
                 {scheme.requiredDocuments.map((doc, idx) => (
                   <li key={idx} className="flex items-center text-xs font-semibold text-gray-700 bg-gray-50 border border-gray-200/60 p-2.5 rounded-lg">
-                    <span className="w-5 h-5 rounded-full bg-blue-100 text-blue-800 font-bold flex items-center justify-center text-[10px] mr-3">
+                    <span className="w-5 h-5 rounded-full bg-purple-100 text-purple-800 font-bold flex items-center justify-center text-[10px] mr-3">
                       {idx + 1}
                     </span>
                     <span className="truncate">{doc}</span>

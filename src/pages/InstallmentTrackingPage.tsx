@@ -114,9 +114,9 @@ export const InstallmentTrackingPage: React.FC = () => {
                       </td>
                       <td className="py-4 font-mono text-[10px] text-gray-400 pr-2">
                         {inst.transactionId ? (
-                          <span className="flex items-center text-blue-800 font-bold hover:underline">
+                          <span className="flex items-center text-purple-800 font-bold hover:underline">
                             {inst.transactionId.slice(0, 10)}... 
-                            <ExternalLink className="w-3 h-3 ml-1 text-blue-600 flex-shrink-0" />
+                            <ExternalLink className="w-3 h-3 ml-1 text-purple-600 flex-shrink-0" />
                           </span>
                         ) : (
                           <span className="text-slate-300">—</span>

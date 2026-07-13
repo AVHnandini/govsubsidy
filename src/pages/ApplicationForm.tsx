@@ -45,7 +45,7 @@ export const ApplicationForm: React.FC = () => {
       <DashboardLayout>
         <div className="text-center py-12 bg-white rounded-2xl border border-gray-100">
           <p className="text-gray-400 font-bold mb-3">Scheme reference not found</p>
-          <Link to="/schemes" className="text-blue-800 underline font-bold text-xs">Return to Catalog</Link>
+          <Link to="/schemes" className="text-purple-800 underline font-bold text-xs">Return to Catalog</Link>
         </div>
       </DashboardLayout>
     );
@@ -76,14 +76,14 @@ export const ApplicationForm: React.FC = () => {
         
         {/* Back navigation and header info */}
         <div className="space-y-3">
-          <Link to={`/schemes/${scheme.id}`} className="inline-flex items-center text-xs font-bold text-blue-800 hover:text-blue-900 transition">
+          <Link to={`/schemes/${scheme.id}`} className="inline-flex items-center text-xs font-bold text-purple-800 hover:text-purple-900 transition">
             <ArrowLeft className="w-4 h-4 mr-1.5" />
             <span>Return to Scheme Details</span>
           </Link>
 
           <div className="bg-white p-5 rounded-2xl border border-gray-100 flex justify-between items-center">
             <div>
-              <span className="text-[10px] font-bold text-blue-800 bg-blue-50 px-2 py-0.5 rounded-sm">Online Application</span>
+              <span className="text-[10px] font-bold text-purple-800 bg-purple-50 px-2 py-0.5 rounded-sm">Online Application</span>
               <h1 className="text-lg font-extrabold text-slate-900 mt-1.5">Apply for Subsidy Grant</h1>
               <p className="text-xs text-gray-500 mt-0.5">Scheme: <span className="font-semibold text-slate-800">{scheme.title}</span></p>
             </div>
@@ -96,7 +96,7 @@ export const ApplicationForm: React.FC = () => {
 
         {/* Step progress bar */}
         <div className="bg-gray-200 h-1 rounded-full overflow-hidden">
-          <div className="w-1/2 h-full bg-blue-800"></div>
+          <div className="w-1/2 h-full bg-purple-800"></div>
         </div>
 
         {/* Form Body */}
@@ -108,7 +108,7 @@ export const ApplicationForm: React.FC = () => {
             {/* Section 1: Demographics */}
             <div className="bg-white p-6 rounded-2xl border border-gray-100 space-y-5">
               <h3 className="text-xs font-bold text-gray-400 uppercase tracking-wider pb-1.5 border-b border-gray-100 flex items-center">
-                <User className="w-4.5 h-4.5 mr-2 text-blue-800" /> Demographic & Contact Verification
+                <User className="w-4.5 h-4.5 mr-2 text-purple-800" /> Demographic & Contact Verification
               </h3>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -195,7 +195,7 @@ export const ApplicationForm: React.FC = () => {
                     type="text" 
                     value={bankName}
                     onChange={(e) => setBankName(e.target.value)}
-                    className="w-full p-2.5 bg-gray-50 border border-gray-200 focus:bg-white rounded-lg text-xs font-medium focus:ring-1 focus:ring-blue-800" 
+                    className="w-full p-2.5 bg-gray-50 border border-gray-200 focus:bg-white rounded-lg text-xs font-medium focus:ring-1 focus:ring-purple-800" 
                     required 
                   />
                 </div>
@@ -206,7 +206,7 @@ export const ApplicationForm: React.FC = () => {
                     type="text" 
                     value={accountNumber}
                     onChange={(e) => setAccountNumber(e.target.value)}
-                    className="w-full p-2.5 bg-gray-50 border border-gray-200 focus:bg-white rounded-lg text-xs font-mono font-medium focus:ring-1 focus:ring-blue-800" 
+                    className="w-full p-2.5 bg-gray-50 border border-gray-200 focus:bg-white rounded-lg text-xs font-mono font-medium focus:ring-1 focus:ring-purple-800" 
                     required 
                   />
                 </div>
@@ -217,7 +217,7 @@ export const ApplicationForm: React.FC = () => {
                     type="text" 
                     value={ifsc}
                     onChange={(e) => setIfsc(e.target.value.toUpperCase())}
-                    className="w-full p-2.5 bg-gray-50 border border-gray-200 focus:bg-white rounded-lg text-xs font-mono font-medium focus:ring-1 focus:ring-blue-800" 
+                    className="w-full p-2.5 bg-gray-50 border border-gray-200 focus:bg-white rounded-lg text-xs font-mono font-medium focus:ring-1 focus:ring-purple-800" 
                     maxLength={11}
                     required 
                   />
@@ -237,7 +237,7 @@ export const ApplicationForm: React.FC = () => {
                   id="declaration_check"
                   checked={declaration}
                   onChange={(e) => setDeclaration(e.target.checked)}
-                  className="w-4 h-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500 mr-3 mt-1 cursor-pointer"
+                  className="w-4 h-4 rounded border-gray-300 text-purple-600 focus:ring-purple-500 mr-3 mt-1 cursor-pointer"
                 />
                 <label htmlFor="declaration_check" className="text-[11px] text-slate-300 leading-relaxed cursor-pointer select-none">
                   I hereby solemnly declare that all information furnished above is true, complete, and correct to the best of my knowledge. I understand that if any of the statements are found to be false or misstated, my application will be summarily rejected, and I will be liable under legal action as per DBT directives and IPC guidelines.
@@ -250,7 +250,7 @@ export const ApplicationForm: React.FC = () => {
               <span className="text-xs text-gray-400 font-semibold">Verify details carefully before proceeding.</span>
               <button 
                 type="submit"
-                className="bg-blue-800 hover:bg-blue-900 text-white text-xs font-bold px-6 py-3 rounded-xl transition flex items-center space-x-1.5 shadow-sm cursor-pointer"
+                className="bg-purple-800 hover:bg-purple-900 text-white text-xs font-bold px-6 py-3 rounded-xl transition flex items-center space-x-1.5 shadow-sm cursor-pointer"
               >
                 <span>Save & Continue to Documents</span>
                 <ArrowRight className="w-4 h-4" />
@@ -264,20 +264,20 @@ export const ApplicationForm: React.FC = () => {
             
             <div className="bg-white p-6 rounded-2xl border border-gray-100 space-y-4">
               <h3 className="text-xs font-bold text-slate-900 uppercase tracking-wider pb-2 border-b border-gray-100 flex items-center">
-                <FileText className="w-4.5 h-4.5 mr-2 text-blue-800" /> Guidelines
+                <FileText className="w-4.5 h-4.5 mr-2 text-purple-800" /> Guidelines
               </h3>
               
               <ul className="space-y-3">
                 <li className="text-xs font-semibold text-gray-700 bg-gray-50 border border-gray-200/60 p-2.5 rounded-lg flex items-start">
-                  <span className="w-5 h-5 rounded-full bg-blue-100 text-blue-800 flex items-center justify-center font-bold text-[10px] mr-2.5 flex-shrink-0">1</span>
+                  <span className="w-5 h-5 rounded-full bg-purple-100 text-purple-800 flex items-center justify-center font-bold text-[10px] mr-2.5 flex-shrink-0">1</span>
                   <span>Review prepopulated fields extracted from your Aadhaar profile.</span>
                 </li>
                 <li className="text-xs font-semibold text-gray-700 bg-gray-50 border border-gray-200/60 p-2.5 rounded-lg flex items-start">
-                  <span className="w-5 h-5 rounded-full bg-blue-100 text-blue-800 flex items-center justify-center font-bold text-[10px] mr-2.5 flex-shrink-0">2</span>
+                  <span className="w-5 h-5 rounded-full bg-purple-100 text-purple-800 flex items-center justify-center font-bold text-[10px] mr-2.5 flex-shrink-0">2</span>
                   <span>Declare accurate family incomes. Subdivisional revenue registers are checked online.</span>
                 </li>
                 <li className="text-xs font-semibold text-gray-700 bg-gray-50 border border-gray-200/60 p-2.5 rounded-lg flex items-start">
-                  <span className="w-5 h-5 rounded-full bg-blue-100 text-blue-800 flex items-center justify-center font-bold text-[10px] mr-2.5 flex-shrink-0">3</span>
+                  <span className="w-5 h-5 rounded-full bg-purple-100 text-purple-800 flex items-center justify-center font-bold text-[10px] mr-2.5 flex-shrink-0">3</span>
                   <span>In the next step, you will upload PDF copies of required certificates.</span>
                 </li>
               </ul>

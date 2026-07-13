@@ -106,7 +106,7 @@ export const Registration: React.FC = () => {
 
         {/* Step Indicator Progress Bar */}
         <div className="bg-gray-100 h-1.5 flex">
-          <div className={`h-full bg-blue-800 transition-all duration-300 ${step === 1 ? 'w-1/3' : step === 2 ? 'w-2/3' : 'w-full'}`}></div>
+          <div className={`h-full bg-purple-800 transition-all duration-300 ${step === 1 ? 'w-1/3' : step === 2 ? 'w-2/3' : 'w-full'}`}></div>
         </div>
 
         <div className="p-8 lg:p-10">
@@ -131,14 +131,14 @@ export const Registration: React.FC = () => {
                     maxLength={14}
                     value={aadhaar}
                     onChange={(e) => setAadhaar(e.target.value.replace(/[^\d\s]/g, ''))}
-                    className="w-full text-center tracking-widest text-lg font-bold py-3 px-4 bg-gray-50 border border-gray-200 focus:bg-white rounded-xl focus:outline-hidden focus:ring-2 focus:ring-blue-800"
+                    className="w-full text-center tracking-widest text-lg font-bold py-3 px-4 bg-gray-50 border border-gray-200 focus:bg-white rounded-xl focus:outline-hidden focus:ring-2 focus:ring-purple-800"
                   />
                   <p className="text-[10px] text-center text-gray-400">Your identity details are encrypted end-to-end under UIDAI security guidelines.</p>
                 </div>
 
                 <button 
                   onClick={handleSendOtp}
-                  className="w-full py-3 bg-blue-800 hover:bg-blue-900 text-white text-xs font-bold rounded-xl transition flex items-center justify-center space-x-2"
+                  className="w-full py-3 bg-purple-800 hover:bg-purple-900 text-white text-xs font-bold rounded-xl transition flex items-center justify-center space-x-2"
                 >
                   <span>Send OTP Verification Code</span>
                   <ArrowRight className="w-4 h-4" />
@@ -268,7 +268,7 @@ export const Registration: React.FC = () => {
                 {/* Bank details - critical for DBT */}
                 <div className="space-y-4 col-span-2 pt-2">
                   <h3 className="text-xs font-bold text-gray-400 uppercase tracking-wider pb-1 border-b border-gray-100 flex items-center">
-                    <Landmark className="w-4 h-4 mr-2 text-blue-800" /> Bank Account for Direct Benefit Transfer (DBT)
+                    <Landmark className="w-4 h-4 mr-2 text-purple-800" /> Bank Account for Direct Benefit Transfer (DBT)
                   </h3>
                   <p className="text-[10px] text-gray-500 -mt-2">Provide the bank account mapped with NPCI. This is where grants and subsidies will be directly deposited.</p>
                 </div>
@@ -313,7 +313,7 @@ export const Registration: React.FC = () => {
                 <button 
                   type="submit"
                   disabled={loading}
-                  className="w-full py-3 bg-blue-800 hover:bg-blue-900 text-white text-xs font-bold rounded-xl transition flex items-center justify-center space-x-2 col-span-2 mt-4 cursor-pointer"
+                  className="w-full py-3 bg-purple-800 hover:bg-purple-900 text-white text-xs font-bold rounded-xl transition flex items-center justify-center space-x-2 col-span-2 mt-4 cursor-pointer"
                 >
                   {loading ? (
                     <span>Linking DBT Node & Registering...</span>

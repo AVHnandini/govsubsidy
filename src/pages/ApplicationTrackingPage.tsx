@@ -72,7 +72,7 @@ export const ApplicationTrackingPage: React.FC = () => {
       case 'completed':
         return <CheckCircle2 className="w-6 h-6 text-emerald-600 bg-white" />;
       case 'active':
-        return <Clock className="w-6 h-6 text-blue-800 bg-white animate-spin" />;
+        return <Clock className="w-6 h-6 text-purple-800 bg-white animate-spin" />;
       case 'pending':
       default:
         return <div className="w-5 h-5 rounded-full border-4 border-gray-200 bg-white"></div>;
@@ -118,7 +118,7 @@ export const ApplicationTrackingPage: React.FC = () => {
             <Compass className="w-12 h-12 text-gray-300 mx-auto mb-3" />
             <h3 className="text-slate-800 font-bold text-sm">No Applications Active</h3>
             <p className="text-gray-400 text-xs mt-1">You have not submitted any applications to track yet. Explore the catalogue and submit a file.</p>
-            <Link to="/schemes" className="inline-block mt-4 bg-blue-800 hover:bg-blue-900 text-white text-xs font-bold px-4 py-2 rounded-lg transition">
+            <Link to="/schemes" className="inline-block mt-4 bg-purple-800 hover:bg-purple-900 text-white text-xs font-bold px-4 py-2 rounded-lg transition">
               Explore Schemes Catalogue
             </Link>
           </div>
@@ -150,7 +150,7 @@ export const ApplicationTrackingPage: React.FC = () => {
                         <h3 className={`text-xs font-bold ${
                           status === 'failed' ? 'text-red-600' :
                           status === 'completed' ? 'text-emerald-800 font-bold' :
-                          status === 'active' ? 'text-blue-800' : 'text-gray-400'
+                          status === 'active' ? 'text-purple-800' : 'text-gray-400'
                         }`}>
                           {step.label}
                         </h3>
@@ -194,7 +194,7 @@ export const ApplicationTrackingPage: React.FC = () => {
               {(activeApp.verifierComment || activeApp.districtOfficerComment) && (
                 <div className="bg-white p-6 rounded-2xl border border-gray-100 space-y-4">
                   <h3 className="text-xs font-bold text-slate-900 uppercase tracking-wide pb-1.5 border-b border-gray-100 flex items-center">
-                    <MessageSquare className="w-4.5 h-4.5 mr-2 text-blue-800" /> Official Processing Comments
+                    <MessageSquare className="w-4.5 h-4.5 mr-2 text-purple-800" /> Official Processing Comments
                   </h3>
 
                   <div className="space-y-4">

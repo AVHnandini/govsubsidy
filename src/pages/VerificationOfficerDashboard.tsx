@@ -69,7 +69,7 @@ export const VerificationOfficerDashboard: React.FC = () => {
             <h1 className="text-xl font-extrabold text-slate-900">Document Verification Queue</h1>
             <p className="text-xs text-gray-500 mt-1">Review applicant demographics, audit uploaded PDF certificates, and verify compliance criteria.</p>
           </div>
-          <div className="text-xs font-semibold bg-blue-50 text-blue-800 border border-blue-100 px-3.5 py-1.5 rounded-lg flex items-center">
+          <div className="text-xs font-semibold bg-purple-50 text-purple-800 border border-purple-100 px-3.5 py-1.5 rounded-lg flex items-center">
             <Clock className="w-4 h-4 mr-1.5" /> Pending Reviews: {queue.length} files
           </div>
         </div>
@@ -80,7 +80,7 @@ export const VerificationOfficerDashboard: React.FC = () => {
             <CheckCircle2 className="w-12 h-12 text-emerald-500 mx-auto mb-3 animate-bounce" />
             <h3 className="text-slate-800 font-bold text-sm">Review Queue Empty</h3>
             <p className="text-gray-400 text-xs mt-1">All submitted applications have been verified. Excellent work!</p>
-            <p className="text-[10px] text-blue-600 font-medium mt-3 bg-blue-50 py-1.5 px-3 rounded-md">
+            <p className="text-[10px] text-purple-600 font-medium mt-3 bg-purple-50 py-1.5 px-3 rounded-md">
               Evaluator Tip: Switch back to "Citizen Mode" in the header to submit a new scheme application. It will immediately appear here for review!
             </p>
           </div>
@@ -110,7 +110,7 @@ export const VerificationOfficerDashboard: React.FC = () => {
                       }}
                       className={`w-full text-left p-3.5 rounded-xl border transition cursor-pointer ${
                         active 
-                          ? 'bg-blue-50/55 border-blue-400 shadow-xs' 
+                          ? 'bg-purple-50/55 border-purple-400 shadow-xs' 
                           : 'border-gray-200 hover:bg-slate-50'
                       }`}
                     >
@@ -134,7 +134,7 @@ export const VerificationOfficerDashboard: React.FC = () => {
               {/* Applicant Demographic Specs */}
               <div className="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition-all duration-300 space-y-4">
                 <h3 className="text-xs font-bold text-gray-400 uppercase tracking-wide border-b border-gray-100 pb-2 flex items-center">
-                  <FileText className="w-4.5 h-4.5 mr-2 text-blue-800" />
+                  <FileText className="w-4.5 h-4.5 mr-2 text-purple-800" />
                   Applicant Demographic Dossier
                 </h3>
 
@@ -169,7 +169,7 @@ export const VerificationOfficerDashboard: React.FC = () => {
               {/* Uploaded Documents List with checkboxes */}
               <div className="bg-white p-6 rounded-2xl border border-gray-100 space-y-4">
                 <h3 className="text-xs font-bold text-gray-400 uppercase tracking-wide border-b border-gray-100 pb-2 flex items-center">
-                  <ShieldCheck className="w-4.5 h-4.5 mr-2 text-blue-800" /> Uploaded Certificates Audit
+                  <ShieldCheck className="w-4.5 h-4.5 mr-2 text-purple-800" /> Uploaded Certificates Audit
                 </h3>
 
                 <div className="space-y-4">
@@ -181,7 +181,7 @@ export const VerificationOfficerDashboard: React.FC = () => {
                       <div key={doc.id} className="p-4 border border-gray-100 rounded-2xl bg-gray-50/50 space-y-3">
                         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
                           <div className="flex gap-2.5 items-center">
-                            <span className="p-1.5 bg-blue-50 text-blue-800 rounded-lg flex items-center">
+                            <span className="p-1.5 bg-purple-50 text-purple-800 rounded-lg flex items-center">
                               <FileText className="w-4 h-4" />
                             </span>
                             <div className="leading-none text-left">
@@ -247,7 +247,7 @@ export const VerificationOfficerDashboard: React.FC = () => {
                       rows={3}
                       value={comment}
                       onChange={(e) => setComment(e.target.value)}
-                      className="w-full p-3 bg-gray-50 border border-gray-200 focus:bg-white rounded-2xl text-xs font-semibold focus:outline-hidden focus:ring-1 focus:ring-blue-800"
+                      className="w-full p-3 bg-gray-50 border border-gray-200 focus:bg-white rounded-2xl text-xs font-semibold focus:outline-hidden focus:ring-1 focus:ring-purple-800"
                     />
                   </div>
 
@@ -260,7 +260,7 @@ export const VerificationOfficerDashboard: React.FC = () => {
                     </button>
                     <button
                       onClick={() => handleSubmitReview(true)}
-                      className="bg-blue-800 hover:bg-blue-900 text-white text-xs font-bold px-5 py-3 rounded-xl transition flex items-center space-x-1.5 cursor-pointer"
+                      className="bg-purple-800 hover:bg-purple-900 text-white text-xs font-bold px-5 py-3 rounded-xl transition flex items-center space-x-1.5 cursor-pointer"
                     >
                       <Check className="w-4 h-4" />
                       <span>Verify and Forward to District</span>

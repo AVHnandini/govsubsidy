@@ -37,7 +37,7 @@ export const UploadDocumentsPage: React.FC = () => {
       <DashboardLayout>
         <div className="text-center py-12 bg-white rounded-2xl border border-gray-100">
           <p className="text-gray-400 font-bold mb-3">Scheme reference not found</p>
-          <Link to="/schemes" className="text-blue-800 underline font-bold text-xs">Return to Catalog</Link>
+          <Link to="/schemes" className="text-purple-800 underline font-bold text-xs">Return to Catalog</Link>
         </div>
       </DashboardLayout>
     );
@@ -156,7 +156,7 @@ export const UploadDocumentsPage: React.FC = () => {
         
         {/* Header navigation and status info */}
         <div className="space-y-3">
-          <Link to={`/schemes/${scheme.id}/apply`} className="inline-flex items-center text-xs font-bold text-blue-800 hover:text-blue-900 transition">
+          <Link to={`/schemes/${scheme.id}/apply`} className="inline-flex items-center text-xs font-bold text-purple-800 hover:text-purple-900 transition">
             <ArrowLeft className="w-4 h-4 mr-1.5" />
             <span>Return to Form Details</span>
           </Link>
@@ -176,7 +176,7 @@ export const UploadDocumentsPage: React.FC = () => {
 
         {/* Step progress bar */}
         <div className="bg-gray-200 h-1 rounded-full overflow-hidden">
-          <div className="w-full h-full bg-blue-800 animate-pulse"></div>
+          <div className="w-full h-full bg-purple-800 animate-pulse"></div>
         </div>
 
         {/* Upload Container Grid */}
@@ -196,7 +196,7 @@ export const UploadDocumentsPage: React.FC = () => {
                     fileUpload?.uploaded 
                       ? 'border-emerald-200 bg-emerald-50/5' 
                       : isDrag 
-                        ? 'border-blue-500 bg-blue-50/30' 
+                        ? 'border-purple-500 bg-purple-50/30' 
                         : 'border-gray-200 hover:border-gray-300'
                   }`}
                   onDragEnter={(e) => handleDrag(e, docType)}
@@ -225,7 +225,7 @@ export const UploadDocumentsPage: React.FC = () => {
                           />
                           <label 
                             htmlFor={`file-${docType}`}
-                            className="text-xs font-bold text-blue-800 hover:text-blue-900 bg-blue-50 hover:bg-blue-100 border border-blue-200 px-4 py-2.5 rounded-lg transition flex items-center justify-center space-x-1.5 cursor-pointer"
+                            className="text-xs font-bold text-purple-800 hover:text-purple-900 bg-purple-50 hover:bg-purple-100 border border-purple-200 px-4 py-2.5 rounded-lg transition flex items-center justify-center space-x-1.5 cursor-pointer"
                           >
                             <Upload className="w-4 h-4" />
                             <span>Select Document File</span>
@@ -233,7 +233,7 @@ export const UploadDocumentsPage: React.FC = () => {
                         </div>
                       ) : (
                         <div className="flex items-center space-x-3 bg-gray-50 border border-gray-100 p-2 rounded-xl">
-                          <FileText className="w-4 h-4 text-blue-800" />
+                          <FileText className="w-4 h-4 text-purple-800" />
                           <div className="leading-none text-left">
                             <p className="text-xs font-bold text-gray-800 max-w-[150px] truncate">{fileUpload.name}</p>
                             <p className="text-[9px] text-gray-400 font-semibold mt-1">{fileUpload.progress}% Uploaded</p>
@@ -242,7 +242,7 @@ export const UploadDocumentsPage: React.FC = () => {
                           {fileUpload.uploaded ? (
                             <CheckCircle2 className="w-5 h-5 text-emerald-600 flex-shrink-0" />
                           ) : (
-                            <div className="w-4 h-4 rounded-full border-2 border-slate-300 border-t-blue-800 animate-spin"></div>
+                            <div className="w-4 h-4 rounded-full border-2 border-slate-300 border-t-purple-800 animate-spin"></div>
                           )}
 
                           <button 
@@ -260,7 +260,7 @@ export const UploadDocumentsPage: React.FC = () => {
                   {/* Progress bar indicator */}
                   {fileUpload && !fileUpload.uploaded && (
                     <div className="w-full bg-gray-100 h-1.5 rounded-full overflow-hidden mt-4">
-                      <div className="h-full bg-blue-800" style={{ width: `${fileUpload.progress}%` }}></div>
+                      <div className="h-full bg-purple-800" style={{ width: `${fileUpload.progress}%` }}></div>
                     </div>
                   )}
                 </div>
@@ -292,7 +292,7 @@ export const UploadDocumentsPage: React.FC = () => {
           <div className="lg:col-span-4 space-y-6">
             
             <div className="bg-[#0f172a] text-white p-6 rounded-2xl border border-slate-800 space-y-4">
-              <div className="w-10 h-10 rounded-xl bg-blue-500/10 flex items-center justify-center mb-4 text-sky-400">
+              <div className="w-10 h-10 rounded-xl bg-purple-500/10 flex items-center justify-center mb-4 text-sky-400">
                 <CloudLightning className="w-5 h-5" />
               </div>
               <h3 className="font-bold text-sm">Self-Attestation Rule</h3>

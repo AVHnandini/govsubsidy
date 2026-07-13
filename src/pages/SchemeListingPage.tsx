@@ -60,7 +60,7 @@ export const SchemeListingPage: React.FC = () => {
             <h1 className="text-xl font-extrabold text-slate-900">National Welfare Schemes Catalogue</h1>
             <p className="text-xs text-gray-500 mt-1">Discover subsidies, cash supports, grants, and social aids provided by the Central & State Governments.</p>
           </div>
-          <div className="text-right text-xs font-semibold bg-blue-50 text-blue-800 border border-blue-100 px-3.5 py-1.5 rounded-lg">
+          <div className="text-right text-xs font-semibold bg-purple-50 text-purple-800 border border-purple-100 px-3.5 py-1.5 rounded-lg">
             Active Central Schemes: {schemes.length} Live
           </div>
         </div>
@@ -71,7 +71,7 @@ export const SchemeListingPage: React.FC = () => {
           {/* Left Panel Sidebar Filters */}
           <div className="lg:col-span-3 bg-white p-5 rounded-2xl border border-gray-100 space-y-6 h-fit">
             <div className="flex items-center space-x-2 pb-3 border-b border-gray-100 text-slate-800 font-bold text-xs uppercase tracking-wider">
-              <SlidersHorizontal className="w-4 h-4 text-blue-800" />
+              <SlidersHorizontal className="w-4 h-4 text-purple-800" />
               <span>Filter Panel</span>
             </div>
 
@@ -87,7 +87,7 @@ export const SchemeListingPage: React.FC = () => {
                       onClick={() => setSelectedCategory(cat.id)}
                       className={`text-left text-xs px-3 py-2.5 rounded-lg font-semibold transition flex items-center space-x-2.5 cursor-pointer ${
                         active 
-                          ? 'bg-blue-800 text-white' 
+                          ? 'bg-purple-800 text-white' 
                           : 'text-gray-600 hover:bg-slate-50 hover:text-slate-900'
                       }`}
                     >
@@ -137,7 +137,7 @@ export const SchemeListingPage: React.FC = () => {
                 placeholder="Search schemes by title, department, ID, benefits..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-10 pr-4 py-3 bg-white border border-gray-200 hover:border-gray-300 rounded-2xl text-xs font-medium focus:outline-hidden focus:ring-2 focus:ring-blue-800 focus:bg-white"
+                className="w-full pl-10 pr-4 py-3 bg-white border border-gray-200 hover:border-gray-300 rounded-2xl text-xs font-medium focus:outline-hidden focus:ring-2 focus:ring-purple-800 focus:bg-white"
               />
             </div>
 
@@ -153,17 +153,17 @@ export const SchemeListingPage: React.FC = () => {
                 {filteredSchemes.map((scheme) => (
                   <div
                     key={scheme.id}
-                    className="bg-white border border-gray-200 hover:border-blue-300 rounded-2xl p-5 flex flex-col justify-between transition group hover:shadow-xs"
+                    className="bg-white border border-gray-200 hover:border-purple-300 rounded-2xl p-5 flex flex-col justify-between transition group hover:shadow-xs"
                   >
                     <div>
                       <div className="flex justify-between items-start gap-4 mb-3.5">
-                        <span className="text-[10px] font-bold text-blue-800 bg-blue-50 px-2 py-0.5 rounded-sm border border-blue-100 uppercase tracking-wider">
+                        <span className="text-[10px] font-bold text-purple-800 bg-purple-50 px-2 py-0.5 rounded-sm border border-purple-100 uppercase tracking-wider">
                           {scheme.category.replace('_', ' ')}
                         </span>
                         <span className="text-[10px] text-gray-400 font-mono">Ref ID: {scheme.id}</span>
                       </div>
                       
-                      <h3 className="text-sm font-extrabold text-slate-900 group-hover:text-blue-800 transition line-clamp-2">
+                      <h3 className="text-sm font-extrabold text-slate-900 group-hover:text-purple-800 transition line-clamp-2">
                         {scheme.title}
                       </h3>
                       
@@ -199,7 +199,7 @@ export const SchemeListingPage: React.FC = () => {
                         </Link>
                         <Link
                           to={`/schemes/${scheme.id}/apply`}
-                          className="flex-1 text-center text-[11px] font-bold text-white bg-blue-800 hover:bg-blue-900 py-2.5 rounded-lg transition flex items-center justify-center space-x-1"
+                          className="flex-1 text-center text-[11px] font-bold text-white bg-purple-800 hover:bg-purple-900 py-2.5 rounded-lg transition flex items-center justify-center space-x-1"
                         >
                           <span>Apply</span>
                           <ArrowRight className="w-3.5 h-3.5" />

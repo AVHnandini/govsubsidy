@@ -74,13 +74,13 @@ export const LandingPage: React.FC = () => {
             </div>
           </div>
           <div className="flex items-center space-x-4">
-            <Link to="/schemes" className="text-xs font-semibold text-gray-600 hover:text-blue-800 transition">
+            <Link to="/schemes" className="text-xs font-semibold text-gray-600 hover:text-purple-800 transition">
               Browse Schemes
             </Link>
-            <Link to="/login" className="text-xs font-bold text-white bg-blue-800 hover:bg-blue-900 px-4 py-2 rounded-lg shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-300">
+            <Link to="/login" className="text-xs font-bold text-white bg-purple-800 hover:bg-purple-900 px-4 py-2 rounded-lg shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-300">
               Sign In to Portal
             </Link>
-            <Link to="/register" className="text-xs font-bold text-gray-700 hover:text-blue-800 bg-gray-100 px-4 py-2 rounded-lg shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 hidden sm:inline-block">
+            <Link to="/register" className="text-xs font-bold text-gray-700 hover:text-purple-800 bg-gray-100 px-4 py-2 rounded-lg shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 hidden sm:inline-block">
               Register (Aadhaar KYC)
             </Link>
           </div>
@@ -88,8 +88,14 @@ export const LandingPage: React.FC = () => {
       </header>
 
       {/* Hero Banner Area */}
-      <section className="relative bg-gradient-to-r from-blue-950 via-slate-900 to-indigo-950 text-white py-16 lg:py-24 px-4 overflow-hidden">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-blue-900/40 via-transparent to-transparent"></div>
+      <section className="relative bg-gradient-to-r from-purple-950 via-slate-900 to-indigo-950 text-white py-16 lg:py-24 px-4 overflow-hidden">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-purple-900/40 via-transparent to-transparent z-0"></div>
+        
+        {/* Modiji Background Cover */}
+        <div 
+          className="absolute right-0 bottom-0 top-0 w-[500px] max-w-full z-0 opacity-40 pointer-events-none bg-right-bottom bg-no-repeat bg-contain"
+          style={{ backgroundImage: 'url(https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/Official_Photograph_of_Prime_Minister_Narendra_Modi_Portrait.png/512px-Official_Photograph_of_Prime_Minister_Narendra_Modi_Portrait.png)' }}
+        ></div>
         <motion.div 
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
@@ -126,7 +132,7 @@ export const LandingPage: React.FC = () => {
               </div>
               <button 
                 type="submit" 
-                className="bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold px-5 py-2.5 rounded-lg flex items-center justify-center space-x-2 shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300"
+                className="bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold px-5 py-2.5 rounded-lg flex items-center justify-center space-x-2 shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300"
               >
                 <span>Search</span>
                 <ArrowRight className="w-4 h-4" />
@@ -148,7 +154,7 @@ export const LandingPage: React.FC = () => {
               transition={{ type: "spring", stiffness: 300, damping: 20 }}
               className="bg-white/5 backdrop-blur-xs border border-white/10 p-5 rounded-2xl"
             >
-              <div className="w-10 h-10 rounded-xl bg-blue-500/10 flex items-center justify-center mb-4 text-sky-400">
+              <div className="w-10 h-10 rounded-xl bg-purple-500/10 flex items-center justify-center mb-4 text-sky-400">
                 <CheckCircle2 className="w-5 h-5" />
               </div>
               <h3 className="text-white font-bold text-sm mb-1">Direct Benefit Transfer</h3>
@@ -174,7 +180,6 @@ export const LandingPage: React.FC = () => {
             >
               <div className="flex items-center justify-between mb-2">
                 <span className="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Aadhaar Integrated</span>
-                <span className="text-[10px] text-emerald-400 font-semibold bg-emerald-500/10 px-2 py-0.5 rounded-sm">NPCI LINKED</span>
               </div>
               <h3 className="text-white font-bold text-sm mb-1.5">No Office Visits Needed</h3>
               <p className="text-xs text-slate-300 leading-relaxed">Apply, track reviews, respond to objections, and check your pending bank installments completely from home.</p>
@@ -191,40 +196,33 @@ export const LandingPage: React.FC = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5, delay: 0.2 }}
-          className="max-w-7xl mx-auto px-4 lg:px-8 grid grid-cols-2 lg:grid-cols-5 gap-6 text-center"
+          className="max-w-7xl mx-auto px-4 lg:px-8 grid grid-cols-2 lg:grid-cols-4 gap-6 text-center"
         >
           <div className="border-r border-gray-100 last:border-0 pr-4">
-            <p className="text-2xl md:text-3xl font-extrabold text-blue-900">
+            <p className="text-2xl md:text-3xl font-extrabold text-purple-900">
               ₹{(stats.totalDisbursedAmount / 10000000).toFixed(1)} Cr+
             </p>
             <p className="text-gray-500 text-[10px] md:text-xs font-semibold uppercase tracking-wider mt-1">Beneficiary Disbursed</p>
           </div>
           <div className="border-r border-gray-100 last:border-0 pr-4">
-            <p className="text-2xl md:text-3xl font-extrabold text-blue-900">
+            <p className="text-2xl md:text-3xl font-extrabold text-purple-900">
               {stats.totalRegisteredCitizens.toLocaleString()}+
             </p>
             <p className="text-gray-500 text-[10px] md:text-xs font-semibold uppercase tracking-wider mt-1">Registered Citizens</p>
           </div>
           <div className="border-r border-gray-100 last:border-0 pr-4">
-            <p className="text-2xl md:text-3xl font-extrabold text-blue-900">
+            <p className="text-2xl md:text-3xl font-extrabold text-purple-900">
               {stats.totalSchemesActive}
             </p>
             <p className="text-gray-500 text-[10px] md:text-xs font-semibold uppercase tracking-wider mt-1">Live Subsidies</p>
           </div>
           <div className="border-r border-gray-100 last:border-0 pr-4">
-            <p className="text-2xl md:text-3xl font-extrabold text-blue-900">
+            <p className="text-2xl md:text-3xl font-extrabold text-purple-900">
               {(stats.totalApplicationsReceived).toLocaleString()}
             </p>
             <p className="text-gray-500 text-[10px] md:text-xs font-semibold uppercase tracking-wider mt-1">Applications Processed</p>
           </div>
-          <div className="col-span-2 lg:col-span-1 flex items-center justify-center lg:justify-start lg:pl-6">
-            <div className="text-left">
-              <span className="text-xs font-bold text-emerald-700 bg-emerald-50 px-2 py-1 rounded-sm border border-emerald-100">
-                100% DBT MAPPED
-              </span>
-              <p className="text-[10px] text-gray-400 mt-1.5 leading-none">Direct transfer via bank-Aadhaar map</p>
-            </div>
-          </div>
+
         </motion.div>
       </section>
 
@@ -267,7 +265,7 @@ export const LandingPage: React.FC = () => {
             </div>
             <Link 
               to="/schemes" 
-              className="text-xs font-bold text-blue-800 hover:text-blue-900 flex items-center mt-2 sm:mt-0"
+              className="text-xs font-bold text-purple-800 hover:text-purple-900 flex items-center mt-2 sm:mt-0"
             >
               <span>View All Live Schemes ({schemes.length})</span>
               <ArrowRight className="w-4 h-4 ml-1" />
@@ -292,7 +290,7 @@ export const LandingPage: React.FC = () => {
                     </span>
                     <span className="text-[10px] text-slate-400 font-mono">ID: {scheme.id}</span>
                   </div>
-                  <h3 className="text-sm font-bold text-gray-900 mb-2 hover:text-blue-800 transition line-clamp-2">
+                  <h3 className="text-sm font-bold text-gray-900 mb-2 hover:text-purple-800 transition line-clamp-2">
                     <Link to={`/schemes/${scheme.id}`}>{scheme.title}</Link>
                   </h3>
                   <p className="text-xs text-gray-500 line-clamp-3 mb-4 leading-relaxed">
@@ -316,7 +314,7 @@ export const LandingPage: React.FC = () => {
                     </Link>
                     <Link 
                       to={`/schemes/${scheme.id}/apply`} 
-                      className="flex-1 text-center text-[11px] font-bold text-white bg-blue-800 hover:bg-blue-900 py-2 rounded-lg shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-300"
+                      className="flex-1 text-center text-[11px] font-bold text-white bg-purple-800 hover:bg-purple-900 py-2 rounded-lg shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-300"
                     >
                       Apply Now
                     </Link>

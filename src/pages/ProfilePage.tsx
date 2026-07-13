@@ -52,7 +52,7 @@ export const ProfilePage: React.FC = () => {
             {/* Demographics Card */}
             <div className="bg-white p-6 rounded-2xl border border-gray-100 space-y-4">
               <h3 className="text-xs font-bold text-gray-400 uppercase tracking-wide pb-1.5 border-b border-gray-100 flex items-center">
-                <User className="w-4.5 h-4.5 mr-2 text-blue-800" /> Demographic Details
+                <User className="w-4.5 h-4.5 mr-2 text-purple-800" /> Demographic Details
               </h3>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
@@ -156,7 +156,7 @@ export const ProfilePage: React.FC = () => {
               )}
               <button 
                 type="submit"
-                className="bg-blue-800 hover:bg-blue-900 text-white text-xs font-bold px-6 py-3 rounded-xl transition flex items-center space-x-1.5 shadow-sm cursor-pointer"
+                className="bg-purple-800 hover:bg-purple-900 text-white text-xs font-bold px-6 py-3 rounded-xl transition flex items-center space-x-1.5 shadow-sm cursor-pointer"
               >
                 <Save className="w-4.5 h-4.5" />
                 <span>Save Profile Updates</span>

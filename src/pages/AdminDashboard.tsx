@@ -165,7 +165,7 @@ export const AdminDashboard: React.FC = () => {
               {/* Category distribution bar chart */}
               <div className="bg-white p-6 rounded-2xl border border-gray-100 space-y-4">
                 <h3 className="text-xs font-bold text-gray-400 uppercase tracking-wide border-b border-gray-100 pb-3 flex items-center">
-                  <LineChart className="w-4.5 h-4.5 mr-2 text-blue-800" />
+                  <LineChart className="w-4.5 h-4.5 mr-2 text-purple-800" />
                   Ministry Allocation Proportions (FY 2026-27)
                 </h3>
 
@@ -215,7 +215,7 @@ export const AdminDashboard: React.FC = () => {
               {/* System logs info */}
               <div className="bg-white p-6 rounded-2xl border border-gray-100 space-y-4">
                 <h3 className="text-xs font-bold text-gray-400 uppercase tracking-wide border-b border-gray-100 pb-3 flex items-center">
-                  <ShieldCheck className="w-4.5 h-4.5 mr-2 text-blue-800" />
+                  <ShieldCheck className="w-4.5 h-4.5 mr-2 text-purple-800" />
                   System Audit Logs (Simulated)
                 </h3>
 
@@ -228,7 +228,7 @@ export const AdminDashboard: React.FC = () => {
                     </div>
                   </div>
                   <div className="flex items-start space-x-2 border-b border-gray-100 pb-2.5 last:border-0 last:pb-0">
-                    <span className="text-blue-600 font-bold bg-blue-50 px-1.5 py-0.5 rounded-sm">DBT</span>
+                    <span className="text-purple-600 font-bold bg-purple-50 px-1.5 py-0.5 rounded-sm">DBT</span>
                     <div className="leading-relaxed">
                       <p className="font-semibold text-slate-700">NPCI Map Synchronization Complete</p>
                       <p className="mt-0.5">Connected State Bank of India & Bank of Baroda direct routing routers. Latency: 12ms.</p>
@@ -437,7 +437,7 @@ export const AdminDashboard: React.FC = () => {
                   <button
                     type="button"
                     onClick={handleAddCriteria}
-                    className="text-xs text-blue-800 font-bold hover:underline flex items-center space-x-1 cursor-pointer"
+                    className="text-xs text-purple-800 font-bold hover:underline flex items-center space-x-1 cursor-pointer"
                   >
                     <Plus className="w-4.5 h-4.5" />
                     <span>Add Parameter</span>
@@ -477,7 +477,7 @@ export const AdminDashboard: React.FC = () => {
                   <button
                     type="button"
                     onClick={handleAddDoc}
-                    className="text-xs text-blue-800 font-bold hover:underline flex items-center space-x-1 cursor-pointer"
+                    className="text-xs text-purple-800 font-bold hover:underline flex items-center space-x-1 cursor-pointer"
                   >
                     <Plus className="w-4.5 h-4.5" />
                     <span>Add Document File Type</span>
@@ -514,7 +514,7 @@ export const AdminDashboard: React.FC = () => {
 
             <button
               type="submit"
-              className="w-full py-3.5 bg-blue-800 hover:bg-blue-900 text-white text-xs font-bold rounded-xl transition flex items-center justify-center space-x-1 cursor-pointer shadow-sm"
+              className="w-full py-3.5 bg-purple-800 hover:bg-purple-900 text-white text-xs font-bold rounded-xl transition flex items-center justify-center space-x-1 cursor-pointer shadow-sm"
             >
               <PlusCircle className="w-5 h-5" />
               <span>Launch New Subsidy Scheme</span>

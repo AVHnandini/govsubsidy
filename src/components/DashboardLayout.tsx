@@ -28,7 +28,7 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) =>
           />
 
           {/* Main Context Area */}
-          <main className="flex-1 min-w-0 p-4 md:p-6 lg:p-8 bg-[#f8fafc] overflow-x-hidden">
+          <main className="flex-1 min-w-0 p-4 md:p-6 lg:p-8 pb-20 bg-[#f8fafc] overflow-x-hidden">
             {children}
           </main>
         </div>
